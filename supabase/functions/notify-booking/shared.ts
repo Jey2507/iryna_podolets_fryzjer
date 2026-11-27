@@ -33,7 +33,7 @@ export const env = (name: string) => Deno.env.get(name)?.trim() ?? ''
  * і не бачить його файлів): при зміні контактів оновити в обох місцях.
  */
 export const SALON = {
-  brand: 'Irena Podolets',
+  brand: 'Iryna Podolets',
   phone: '692 046 024',
   phoneHref: 'tel:+48692046024',
   address: 'ul. Paderewskiego 47/U1, Rzeszów',

@@ -3,7 +3,7 @@ import LogoMark from './LogoMark'
 import './Logo.css'
 
 /**
- * Логотип: монограма + назва і підпис, як на флаєрах («IRENA PODOLETS / COLOR EXPERT»).
+ * Логотип: монограма + назва і підпис, як на флаєрах («IRYNA PODOLETS / COLOR EXPERT»).
  * Обгортка (посилання) - у місці використання. compact - лише монограма + назва без підпису.
  */
 export default function Logo({ size = 44, compact = false, className = '' }) {

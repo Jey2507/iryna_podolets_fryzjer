@@ -1,9 +1,9 @@
 /** Słownik polski (język domyślny). Struktura identyczna jak w uk.js i en.js. */
 const pl = {
   meta: {
-    title: 'Irena Podolets | Fryzjer kolorysta w Rzeszowie: blond, koloryzacja, szkolenia',
+    title: 'Iryna Podolets | Fryzjer kolorysta w Rzeszowie: blond, koloryzacja, szkolenia',
     description:
-      'Irena Podolets, Color Expert z Rzeszowa. Indywidualne tworzenie wymarzonego blondu, koloryzacja, rekonstrukcja włosów, loki i upięcia oraz szkolenia fryzjerskie. Zarezerwuj wizytę online.',
+      'Iryna Podolets, Color Expert z Rzeszowa. Indywidualne tworzenie wymarzonego blondu, koloryzacja, rekonstrukcja włosów, loki i upięcia oraz szkolenia fryzjerskie. Zarezerwuj wizytę online.',
   },
 
   language: { label: 'Język' },
@@ -23,8 +23,8 @@ const pl = {
   },
 
   stylist: {
-    name: 'Irena Podolets',
-    firstName: 'Irena',
+    name: 'Iryna Podolets',
+    firstName: 'Iryna',
     role: 'Fryzjer kolorysta',
     city: 'Rzeszów',
   },
@@ -53,8 +53,8 @@ const pl = {
       'Używam profesjonalnych produktów premium, a pielęgnację dobieram do Twoich włosów. Prowadzę również szkolenia fryzjerskie: od nauki robienia loków po kursy dla stylistów.',
     ],
     badge: ['Blond', 'is a lifestyle'],
-    portraitAlt: 'Portret Ireny Podolets',
-    workAlt: 'Irena podczas koloryzacji włosów',
+    portraitAlt: 'Portret Iryny Podolets',
+    workAlt: 'Iryna podczas koloryzacji włosów',
     stats: {
       years: 'lat doświadczenia',
       clients: 'zadowolonych klientek',
@@ -204,7 +204,7 @@ const pl = {
       1: {
         name: 'Anna',
         session: 'Blond',
-        text: 'Od lat szukałam kogoś, kto zrobi naturalny blond bez żółtych tonów. Irena wszystko dokładnie wytłumaczyła, a efekt przerósł moje oczekiwania. Włosy są miękkie i lśniące.',
+        text: 'Od lat szukałam kogoś, kto zrobi naturalny blond bez żółtych tonów. Iryna wszystko dokładnie wytłumaczyła, a efekt przerósł moje oczekiwania. Włosy są miękkie i lśniące.',
       },
       2: {
         name: 'Katarzyna',
@@ -342,7 +342,7 @@ const pl = {
     ctaAfter: 'czeka',
     cta: 'Umów wizytę',
     about:
-      'Irena Podolets, fryzjer kolorysta i szkoleniowiec w Rzeszowie. Blond, koloryzacja, rekonstrukcja włosów, loki, upięcia i szkolenia fryzjerskie.',
+      'Iryna Podolets, fryzjer kolorysta i szkoleniowiec w Rzeszowie. Blond, koloryzacja, rekonstrukcja włosów, loki, upięcia i szkolenia fryzjerskie.',
     navLabel: 'Nawigacja w stopce',
     menu: 'Menu',
     contacts: 'Kontakt',
@@ -354,8 +354,8 @@ const pl = {
 
   privacy: {
     meta: {
-      title: 'Polityka prywatności | Irena Podolets',
-      description: 'Jak strona Ireny Podolets zbiera, wykorzystuje i chroni Twoje dane osobowe.',
+      title: 'Polityka prywatności | Iryna Podolets',
+      description: 'Jak strona Iryny Podolets zbiera, wykorzystuje i chroni Twoje dane osobowe.',
     },
     title: 'Polityka prywatności',
     updated: 'Ostatnia aktualizacja',

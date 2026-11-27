@@ -14,7 +14,7 @@
  */
 
 import { defaultSchedule } from '../src/data/booking.js'
-import { brand, contacts, photos, socials } from '../src/data/site.js'
+import { brand, business, contacts, photos, socials } from '../src/data/site.js'
 import pl from '../src/i18n/locales/pl.js'
 
 const WEEKDAYS = [null, 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
@@ -41,6 +41,8 @@ function buildJsonLd(siteUrl) {
     '@context': 'https://schema.org',
     '@type': 'HairSalon',
     name: brand,
+    legalName: business.name,
+    taxID: business.nip.replaceAll('-', ''),
     description: pl.meta.description,
     image: ogImage,
     telephone: contacts.phoneHref.replace('tel:', ''),
@@ -48,6 +50,7 @@ function buildJsonLd(siteUrl) {
       '@type': 'PostalAddress',
       streetAddress: street,
       addressLocality: city,
+      postalCode: business.postalCode,
       addressCountry: 'PL',
     },
     hasMap: contacts.mapsHref,

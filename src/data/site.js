@@ -5,11 +5,11 @@ import { stockPhoto } from '../utils/image.js'
  * у словниках src/i18n/locales/*.js.
  *
  * Контакти й адреса - з візитки. ПЛЕЙСХОЛДЕРИ (замінити перед запуском):
- * фото, статистика, email, Facebook, business.
+ * фото, статистика, email, Facebook.
  */
 
 /** Ім'я-бренд латиницею, як на флаєрах та в Instagram (українською в словнику: t.stylist.name). */
-export const brand = 'Irena Podolets'
+export const brand = 'Iryna Podolets'
 /** Підпис під логотипом, як на флаєрах. Мовно-незалежний. */
 export const brandTagline = 'Color Expert'
 
@@ -50,9 +50,11 @@ export const socials = [
  * Мовно-незалежні: назва фірми, NIP і адреса реєстрації пишуться однаково всіма мовами.
  */
 export const business = {
-  name: '[nazwa firmy z CEIDG]',
-  nip: '000-000-00-00',
-  address: '[adres firmy z CEIDG]',
+  name: 'FRYZJER KOLORYSTA IRYNA PODOLETS',
+  nip: '517-045-47-31',
+  // stałe miejsce wykonywania działalności з CEIDG. Адресу до doręczeń (домашню) НЕ публікувати.
+  address: 'ul. Ignacego Paderewskiego 47/U1, 35-330 Rzeszów',
+  postalCode: '35-330',
 }
 
 /** Сторінка політики конфіденційності. Дату оновлювати при кожній зміні тексту політики. */

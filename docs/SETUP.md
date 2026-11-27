@@ -83,8 +83,8 @@ npx supabase secrets set WEBHOOK_SECRET=$secret
 
 ### 5.3. Telegram
 
-1. У Telegram Ірини: [@BotFather](https://t.me/BotFather) → `/newbot` → назва, напр. `Irena Podolets Wizyty`,
-   username, напр. `irena_podolets_bot` → отримаєте **токен**.
+1. У Telegram Ірини: [@BotFather](https://t.me/BotFather) → `/newbot` → назва, напр. `Iryna Podolets Wizyty`,
+   username, напр. `iryna_podolets_bot` → отримаєте **токен**.
 2. Ірина пише своєму боту будь-що (напр. `/start`). Без цього бот не може їй писати.
 3. У браузері: `https://api.telegram.org/bot<ТОКЕН>/getUpdates` → знайти `"chat":{"id":123456789` → це **chat id**.
 4. Зберегти:
@@ -129,7 +129,7 @@ Update потрібен для листів клієнткам (підтверд
 5. Зберегти:
 
    ```powershell
-   npx supabase secrets set RESEND_API_KEY=<ключ> "EMAIL_FROM=Irena Podolets <wizyty@<домен>>" EMAIL_REPLY_TO=<email салону>
+   npx supabase secrets set RESEND_API_KEY=<ключ> "EMAIL_FROM=Iryna Podolets <wizyty@<домен>>" EMAIL_REPLY_TO=<email салону>
    ```
 
 `EMAIL_REPLY_TO`: якщо клієнтка відповість на лист, відповідь прийде сюди.
@@ -156,7 +156,7 @@ Update потрібен для листів клієнткам (підтверд
 1. Код у репозиторії на GitHub (коміт і push).
 2. [netlify.com](https://www.netlify.com) → реєстрація на email салону →
    **Add new project → Import an existing project → GitHub** → дозволити доступ до репозиторію → обрати його.
-3. Project name: напр. `irena-podolets` (адреса буде `https://irena-podolets.netlify.app`).
+3. Project name: напр. `irynapodolets-fryzjer` (адреса буде `https://irynapodolets-fryzjer.netlify.app`).
    Build command і publish directory підтягнуться з `netlify.toml`.
 4. **Environment variables → Add**: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (як у `.env.local`).
    `VITE_SITE_URL` додати пізніше, коли буде домен.

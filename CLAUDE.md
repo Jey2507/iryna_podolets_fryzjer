@@ -1,11 +1,12 @@
 # CLAUDE.md - інструкція по проєкту iryna_podolets_fryzjer
 
-Сайт перукарки-колористки **Irena Podolets / Ірина Подолець** (Rzeszów, Польща; працює сама,
+Сайт перукарки-колористки **Iryna Podolets / Ірина Подолець** (Rzeszów, Польща; працює сама,
 jednoosobowa działalność gospodarcza) + адмінка для власниці. Мета: показати майстриню, прайс і роботи,
 зібрати онлайн-записи на візит, розповісти про навчання.
 
-- Бренд з флаєрів і Instagram (`irena_podolets`): **Irena Podolets**, підписи «Color Expert» і «Hair Education».
-  На візитці «Iryna Podolets», «fryzjer kolorysta, szkoleniowiec». Українською «Ірина Подолець».
+- Ім'я на сайті **всюди «Iryna Podolets»** (рішення 2026-11-27, як у CEIDG і на візитці), польські відмінки:
+  Iryny, Irynie, Irynę, Iryną. Не «Irena», хоча так підписані флаєри й Instagram (`irena_podolets` - лише посилання).
+  Фірма: FRYZJER KOLORYSTA IRYNA PODOLETS. Підписи «Color Expert» і «Hair Education». Українською «Ірина Подолець».
   Ім'я-бренд: `brand` у `data/site.js` + `t.stylist.name` у словниках.
 - Спеціалізація: **блонд** («Blond is a lifestyle», «Piękny blond. Kondycja włosów jest moim priorytetem»),
   інші види фарбування, реконструкція волосся, локони й зачіски, навчання (курси не бронюються через форму).
@@ -56,8 +57,8 @@ npm run test:db  # сценарії бази на PGlite (supabase/tests/db.test
 | 2 | Секції сайту, прайс, нова модель запису на фронтенді, стиль з візитки (темна тема, логотип), «Навчання» | готово |
 | 3 | Нова схема БД (інтервали, категорії послуг, time_off), RLS, тригер, RPC, seed-генератор, тести PGlite | готово |
 | 4 | Адмінка під нову схему: заявки (ручний запис, перенесення), розклад (графік, time_off), прайс з категоріями | готово |
-| 5 | Telegram + листи клієнтці (одна Edge Function), SETUP.md, SEO (OG, JSON-LD HairSalon, robots, sitemap) | код готовий; деплой функції, бот і Resend ще не налаштовані |
-| 6 | Запуск: Netlify (зараз *.netlify.app), домен, Resend-домен, справжній контент | не почато |
+| 5 | Telegram + листи клієнтці (одна Edge Function), SETUP.md, SEO (OG, JSON-LD HairSalon, robots, sitemap) | готово; функція задеплоєна, Telegram працює; листи чекають домен (Resend) |
+| 6 | Запуск: Netlify (https://irynapodolets-fryzjer.netlify.app, видимість: Private лише для previews), домен, Resend-домен, справжній контент | Netlify і Telegram працюють; домен, Resend і контент - ні |
 
 Supabase для цього сайту - **окремий акаунт на email салону** (`irynapodoletsfryzjer@gmail.com`),
 проєкт `vpxjyrfczdpztimaxgiq` (Frankfurt); нічого не брати з проєкту arrlei.
@@ -303,7 +304,6 @@ admin/
 Вже справжнє (з візитки/флаєрів): ім'я-бренд, адреса (ul. Paderewskiego 47/U1, Rzeszów), телефон,
 Instagram, перелік послуг і навчання, слогани, стиль.
 
-- **Дані фірми** (назва, NIP, адреса з CEIDG): `business` у `data/site.js`.
 - **Години роботи**: `t.contacts.workingHours` у словниках і `defaultSchedule.workingHours` у `data/booking.js`.
 - **Email і Facebook**: `contacts.email`, `socials` у `data/site.js`.
 - **Логотип**: `LogoMark` це спрощена копія; потрібен оригінальний векторний файл (у дизайнера/друкарні).

@@ -13,7 +13,7 @@
 //   TELEGRAM_BOT_TOKEN  токен від @BotFather
 //   TELEGRAM_CHAT_ID    id чату Ірини
 //   RESEND_API_KEY      ключ Resend (листи клієнткам); без нього листи не надсилаються
-//   EMAIL_FROM          напр. `Irena Podolets <wizyty@domena.pl>` (адреса на підтвердженому домені)
+//   EMAIL_FROM          напр. `Iryna Podolets <wizyty@domena.pl>` (адреса на підтвердженому домені)
 //   EMAIL_REPLY_TO      (опційно) куди підуть відповіді клієнток
 //   SITE_URL            (опційно) https://domena.pl - кнопки «Відкрити в адмінці» й «Обрати новий час»
 // Кожна частина вмикається своїми ключами: Telegram і email працюють незалежно.

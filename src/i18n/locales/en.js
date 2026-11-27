@@ -1,9 +1,9 @@
 /** English dictionary. Same structure as pl.js. */
 const en = {
   meta: {
-    title: 'Irena Podolets | Hair colourist in Rzeszów: blonde, colour, education',
+    title: 'Iryna Podolets | Hair colourist in Rzeszów: blonde, colour, education',
     description:
-      'Irena Podolets, Color Expert in Rzeszów, Poland. Your dream blonde created individually, hair colour, hair reconstruction, curls and updos, plus hairdressing courses. Book online.',
+      'Iryna Podolets, Color Expert in Rzeszów, Poland. Your dream blonde created individually, hair colour, hair reconstruction, curls and updos, plus hairdressing courses. Book online.',
   },
 
   language: { label: 'Language' },
@@ -23,8 +23,8 @@ const en = {
   },
 
   stylist: {
-    name: 'Irena Podolets',
-    firstName: 'Irena',
+    name: 'Iryna Podolets',
+    firstName: 'Iryna',
     role: 'Hair colourist',
     city: 'Rzeszów',
   },
@@ -53,8 +53,8 @@ const en = {
       'I use premium professional products and choose the care routine for your hair. I also teach: from curl lessons for yourself to courses for working stylists.',
     ],
     badge: ['Blond', 'is a lifestyle'],
-    portraitAlt: 'Portrait of Irena Podolets',
-    workAlt: 'Irena colouring a client\'s hair',
+    portraitAlt: 'Portrait of Iryna Podolets',
+    workAlt: 'Iryna colouring a client\'s hair',
     stats: {
       years: 'years of experience',
       clients: 'happy clients',
@@ -204,7 +204,7 @@ const en = {
       1: {
         name: 'Anna',
         session: 'Blonde',
-        text: 'For years I was looking for someone who could do a natural blonde without brassy tones. Irena explained everything and the result exceeded my expectations. My hair is soft and shiny.',
+        text: 'For years I was looking for someone who could do a natural blonde without brassy tones. Iryna explained everything and the result exceeded my expectations. My hair is soft and shiny.',
       },
       2: {
         name: 'Katarzyna',
@@ -342,7 +342,7 @@ const en = {
     ctaAfter: 'awaits',
     cta: 'Book a visit',
     about:
-      'Irena Podolets, hair colourist and educator in Rzeszów. Blonde, colour, hair reconstruction, curls, updos and hairdressing courses.',
+      'Iryna Podolets, hair colourist and educator in Rzeszów. Blonde, colour, hair reconstruction, curls, updos and hairdressing courses.',
     navLabel: 'Footer navigation',
     menu: 'Menu',
     contacts: 'Contact',
@@ -354,8 +354,8 @@ const en = {
 
   privacy: {
     meta: {
-      title: 'Privacy Policy | Irena Podolets',
-      description: 'How the Irena Podolets website collects, uses and protects your personal data.',
+      title: 'Privacy Policy | Iryna Podolets',
+      description: 'How the Iryna Podolets website collects, uses and protects your personal data.',
     },
     title: 'Privacy Policy',
     updated: 'Last updated',
