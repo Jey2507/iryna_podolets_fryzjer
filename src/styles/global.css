@@ -1,0 +1,216 @@
+/* ==========================================================================
+   Дизайн-токени. Усі кольори, шрифти й відступи сайту - тільки звідси.
+   ========================================================================== */
+:root {
+  /* Темна тема, як на візитці: матовий чорно-графітовий фон + золото. */
+  color-scheme: dark; /* нативні поля (дата, select, скрол) теж темні */
+
+  /* фони: від найглибшого до найсвітлішого */
+  --c-dark: #0a0909; /* найтемніші блоки: Hero, «Візит», Footer, хедер */
+  --c-dark-rgb: 10, 9, 9;
+  --c-bg: #121110; /* основний фон */
+  --c-bg-alt: #191816; /* чергування секцій */
+  --c-surface: #1f1d1a; /* картки, форма */
+  --c-line: #35312b;
+
+  /* текст */
+  --c-text: #f1ebe0;
+  --c-muted: #a79f92;
+  --c-on-dark: var(--c-text);
+  --c-on-dark-rgb: 241, 235, 224;
+  --c-on-dark-muted: #b3aa9b;
+
+  /* золото бренду */
+  --c-gold: #c9a45c;
+  --c-gold-light: #e2c78f;
+  --c-gold-rgb: 201, 164, 92;
+  --c-accent: var(--c-gold); /* золотий текст, іконки, лінії */
+  --c-accent-hover: var(--c-gold-light);
+  --c-accent-soft: var(--c-gold); /* сумісність: акцент на найтемніших блоках */
+  --c-accent-rgb: var(--c-gold-rgb);
+
+  /* заливка активних станів і головних кнопок: золото + темний текст */
+  --c-fill: var(--c-gold);
+  --c-fill-hover: var(--c-gold-light);
+  --c-on-fill: #14120f;
+
+  --c-error: #e2806f;
+  --c-error-rgb: 226, 128, 111;
+  --c-success: #86b58f;
+  --c-success-rgb: 134, 181, 143;
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-script: 'Great Vibes', 'Cormorant Garamond', cursive; /* рукописні акценти, як на флаєрах */
+
+  --radius-sm: 10px;
+  --radius: 18px;
+  --radius-lg: 28px;
+  --shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.85);
+
+  --header-h: 76px;
+  --container: 1200px;
+  --gutter: 24px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ---------- reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) - 1px);
+  /* прибирає синій підсвіт при тапі на мобільних (Android/iOS); фокус з клавіатури лишається через :focus-visible */
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  font-variant-numeric: lining-nums; /* Cormorant: «10», а не старостильне «IO» */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--c-gold);
+  color: var(--c-dark);
+}
+
+/* ---------- layout ---------- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: clamp(80px, 10vw, 136px);
+}
+
+.section--alt {
+  background: var(--c-bg-alt);
+}
+
+.section--dark {
+  background: var(--c-dark);
+  color: var(--c-on-dark);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --gutter: 18px;
+    --header-h: 64px;
+  }
+}
+
+/* ---------- View Transitions (зміна мови, фільтр портфоліо, форма запису) ---------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+  animation-timing-function: var(--ease);
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.55s;
+  animation-timing-function: var(--ease);
+}
+
+/* Локальний перехід (фільтр портфоліо, withViewTransition(..., { scope })): сторінку цілком
+   не знімаємо - вона лишається «живою», анімуються лише плитки з власними іменами.
+   Хедер (site-header) лишається у переході, щоб плитки під час анімації пролітали під ним. */
+:root[data-vt='portfolio'] {
+  view-transition-name: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

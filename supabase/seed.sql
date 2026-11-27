@@ -1,0 +1,68 @@
+-- =============================================================================
+-- Irena Podolets - стартовий контент (плейсхолдери). Запускати ПІСЛЯ міграції.
+-- ЗГЕНЕРОВАНО скриптом scripts/generate-seed.mjs (npm run seed) - не редагувати вручну.
+-- Повторний запуск безпечний (upsert), але перезапише зміни з адмінки для цих рядків.
+-- =============================================================================
+
+insert into public.service_categories (id, sort_order, label) values
+  ('blond', 1, '{"pl":"Blond","uk":"Блонд","en":"Blonde"}'::jsonb),
+  ('coloring', 2, '{"pl":"Koloryzacja","uk":"Фарбування","en":"Colour"}'::jsonb),
+  ('care', 3, '{"pl":"Rekonstrukcja włosów","uk":"Реконструкція волосся","en":"Hair reconstruction"}'::jsonb),
+  ('cuts', 4, '{"pl":"Strzyżenie","uk":"Стрижка","en":"Haircut"}'::jsonb),
+  ('styling', 5, '{"pl":"Loki i upięcia","uk":"Локони та зачіски","en":"Curls & updos"}'::jsonb)
+on conflict (id) do update set sort_order = excluded.sort_order, label = excluded.label;
+
+insert into public.services
+  (id, category, price, price_from, popular, duration_min, sort_order, title, description) values
+  ('blond-lightening', 'blond', 450, true, true, 240, 1, '{"pl":"Rozjaśnianie i blond","uk":"Освітлення та блонд","en":"Lightening & blonde"}'::jsonb, '{"pl":"Nowoczesne techniki rozjaśniania (np. balayage) z tonowaniem i dbałością o kondycję włosów.","uk":"Сучасні техніки освітлення (напр. балаяж) з тонуванням і турботою про стан волосся.","en":"Modern lightening techniques (e.g. balayage) with toning and care for your hair."}'::jsonb),
+  ('brazilian-blond', 'blond', 500, true, false, 270, 2, '{"pl":"Brazilian Blond","uk":"Brazilian Blond","en":"Brazilian Blond"}'::jsonb, '{"pl":"Jasny, świetlisty blond z miękkim, naturalnym przejściem od nasady.","uk":"Світлий сяйливий блонд із м''яким природним переходом від коренів.","en":"Bright, luminous blonde with a soft, natural root transition."}'::jsonb),
+  ('brown-shades', 'coloring', 250, true, false, 150, 3, '{"pl":"Brązowe i czekoladowe odcienie","uk":"Каштанові та шоколадні відтінки","en":"Brown & chocolate shades"}'::jsonb, '{"pl":"Głęboki, lśniący kolor dobrany do karnacji.","uk":"Глибокий блискучий колір, підібраний під тон шкіри.","en":"Deep, glossy colour matched to your skin tone."}'::jsonb),
+  ('grey-coverage', 'coloring', 220, true, false, 120, 4, '{"pl":"Koloryzacja włosów siwych","uk":"Фарбування сивого волосся","en":"Grey coverage"}'::jsonb, '{"pl":"Trwałe i naturalne pokrycie siwych włosów.","uk":"Стійке й природне покриття сивини.","en":"Long-lasting, natural coverage of grey hair."}'::jsonb),
+  ('tone-on-tone', 'coloring', 200, true, false, 120, 5, '{"pl":"Koloryzacja ton w ton","uk":"Фарбування тон у тон","en":"Tone-on-tone colour"}'::jsonb, '{"pl":"Odświeżenie i pogłębienie naturalnego koloru bez rozjaśniania.","uk":"Оновлення й поглиблення природного кольору без освітлення.","en":"Refreshes and deepens your natural colour without lightening."}'::jsonb),
+  ('color-removal', 'coloring', 450, true, false, 300, 6, '{"pl":"Dekoloryzacja i przejście z ciemnego koloru","uk":"Декапірування та вихід із темного","en":"Colour removal & going lighter"}'::jsonb, '{"pl":"Bezpieczne usunięcie ciemnego koloru, często w kilku etapach. Wymaga konsultacji.","uk":"Безпечне видалення темного кольору, часто в кілька етапів. Потрібна консультація.","en":"Safely removing dark colour, often in several stages. Consultation required."}'::jsonb),
+  ('color-correction', 'coloring', 350, true, false, 240, 7, '{"pl":"Korekta i wyrównanie koloru","uk":"Корекція та вирівнювання кольору","en":"Colour correction"}'::jsonb, '{"pl":"Wyrównanie plam, pasm i niechcianych odcieni.","uk":"Вирівнювання плям, смуг і небажаних відтінків.","en":"Evens out patches, bands and unwanted tones."}'::jsonb),
+  ('toning', 'coloring', 150, true, false, 60, 8, '{"pl":"Tonowanie","uk":"Тонування","en":"Toning"}'::jsonb, '{"pl":"Tonowanie włosów naturalnych i farbowanych: odcień i połysk.","uk":"Тонування натурального й фарбованого волосся: відтінок і блиск.","en":"Toning of natural and coloured hair: tone and shine."}'::jsonb),
+  ('reconstruction', 'care', 200, true, false, 90, 9, '{"pl":"Rekonstrukcja włosów","uk":"Реконструкція волосся","en":"Hair reconstruction"}'::jsonb, '{"pl":"Intensywna pielęgnacja i regeneracja z produktami premium: miękkość, elastyczność i blask.","uk":"Інтенсивний догляд і відновлення засобами преміум-класу: м''якість, еластичність і блиск.","en":"Intensive care and regeneration with premium products: softness, elasticity and shine."}'::jsonb),
+  ('women-cut', 'cuts', 120, false, false, 60, 10, '{"pl":"Strzyżenie damskie","uk":"Жіноча стрижка","en":"Women''s haircut"}'::jsonb, '{"pl":"Konsultacja, mycie, strzyżenie i modelowanie.","uk":"Консультація, миття, стрижка та укладка.","en":"Consultation, wash, cut and blow-dry."}'::jsonb),
+  ('curls', 'styling', 150, false, false, 60, 11, '{"pl":"Loki i fale","uk":"Локони та хвилі","en":"Curls & waves"}'::jsonb, '{"pl":"Stylizacja na wieczór, sesję lub ważne wyjście.","uk":"Укладка на вечір, фотосесію чи важливу подію.","en":"Styling for an evening out, a photo shoot or a special day."}'::jsonb),
+  ('updo', 'styling', 200, true, false, 90, 12, '{"pl":"Upięcie okolicznościowe","uk":"Святкова зачіска","en":"Occasion updo"}'::jsonb, '{"pl":"Fryzura na wesele, studniówkę lub sesję zdjęciową.","uk":"Зачіска на весілля, випускний чи фотосесію.","en":"Hair for a wedding, prom or photo shoot."}'::jsonb)
+on conflict (id) do update set
+  category = excluded.category, price = excluded.price, price_from = excluded.price_from,
+  popular = excluded.popular, duration_min = excluded.duration_min, sort_order = excluded.sort_order,
+  title = excluded.title, description = excluded.description;
+
+insert into public.portfolio_categories (id, sort_order, label) values
+  ('blond', 1, '{"pl":"Blond","uk":"Блонд","en":"Blonde"}'::jsonb),
+  ('coloring', 2, '{"pl":"Koloryzacja","uk":"Фарбування","en":"Colour"}'::jsonb),
+  ('care', 3, '{"pl":"Rekonstrukcja","uk":"Реконструкція","en":"Reconstruction"}'::jsonb),
+  ('styling', 4, '{"pl":"Loki i upięcia","uk":"Локони та зачіски","en":"Curls & updos"}'::jsonb)
+on conflict (id) do update set sort_order = excluded.sort_order, label = excluded.label;
+
+insert into public.portfolio_items (id, category, shape, sort_order, image_url, title) values
+  ('a0000000-0000-4000-8000-000000000001', 'blond', 'tall', 1, 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80', '{"pl":"Chłodny blond","uk":"Холодний блонд","en":"Cool blonde"}'::jsonb),
+  ('a0000000-0000-4000-8000-000000000002', 'care', 'square', 2, 'https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?auto=format&fit=crop&w=900&q=80', '{"pl":"Blask po rekonstrukcji","uk":"Блиск після реконструкції","en":"Shine after reconstruction"}'::jsonb),
+  ('a0000000-0000-4000-8000-000000000003', 'coloring', 'tall', 3, 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=900&q=80', '{"pl":"Głęboka miedź","uk":"Глибока мідь","en":"Deep copper"}'::jsonb),
+  ('a0000000-0000-4000-8000-000000000004', 'styling', 'wide', 4, 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=1100&q=80', '{"pl":"Fale na wieczór","uk":"Вечірні хвилі","en":"Evening waves"}'::jsonb),
+  ('a0000000-0000-4000-8000-000000000005', 'care', 'square', 5, 'https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=900&q=80', '{"pl":"Miękkość i połysk","uk":"М''якість і блиск","en":"Softness and gloss"}'::jsonb),
+  ('a0000000-0000-4000-8000-000000000006', 'blond', 'wide', 6, 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1100&q=80', '{"pl":"Miękki balayage","uk":"М''який балаяж","en":"Soft balayage"}'::jsonb),
+  ('a0000000-0000-4000-8000-000000000007', 'coloring', 'tall', 7, 'https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?auto=format&fit=crop&w=900&q=80', '{"pl":"Pastelowy lila","uk":"Пастельний бузковий","en":"Pastel lilac"}'::jsonb),
+  ('a0000000-0000-4000-8000-000000000008', 'styling', 'tall', 8, 'https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=900&q=80', '{"pl":"Naturalne loki","uk":"Природні локони","en":"Natural curls"}'::jsonb),
+  ('a0000000-0000-4000-8000-000000000009', 'care', 'square', 9, 'https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=900&q=80', '{"pl":"Zdrowe końce","uk":"Здорові кінчики","en":"Healthy ends"}'::jsonb)
+on conflict (id) do update set
+  category = excluded.category, shape = excluded.shape, sort_order = excluded.sort_order,
+  image_url = excluded.image_url, title = excluded.title;
+
+insert into public.testimonials (id, rating, sort_order, avatar_url, name, session, text) values
+  ('b0000000-0000-4000-8000-000000000001', 5, 1, null, '{"pl":"Anna","uk":"Анна","en":"Anna"}'::jsonb, '{"pl":"Blond","uk":"Блонд","en":"Blonde"}'::jsonb, '{"pl":"Od lat szukałam kogoś, kto zrobi naturalny blond bez żółtych tonów. Irena wszystko dokładnie wytłumaczyła, a efekt przerósł moje oczekiwania. Włosy są miękkie i lśniące.","uk":"Роками шукала майстра, який зробить природний блонд без жовтизни. Ірина все детально пояснила, а результат перевершив мої очікування. Волосся м''яке і блискуче.","en":"For years I was looking for someone who could do a natural blonde without brassy tones. Irena explained everything and the result exceeded my expectations. My hair is soft and shiny."}'::jsonb),
+  ('b0000000-0000-4000-8000-000000000002', 5, 2, null, '{"pl":"Katarzyna","uk":"Катажина","en":"Katarzyna"}'::jsonb, '{"pl":"Przejście z ciemnego koloru","uk":"Вихід із темного кольору","en":"Going lighter from dark"}'::jsonb, '{"pl":"Bałam się, że po latach farbowania na ciemno blond jest niemożliwy. Zrobiłyśmy to w dwóch etapach, spokojnie i bez zniszczenia włosów. Jestem zachwycona.","uk":"Боялася, що після років фарбування в темний блонд неможливий. Ми зробили це у два етапи, спокійно і без шкоди для волосся. Я в захваті.","en":"I was afraid blonde was impossible after years of dark dye. We did it in two stages, calmly and without damaging my hair. I love it."}'::jsonb),
+  ('b0000000-0000-4000-8000-000000000003', 5, 3, null, '{"pl":"Olha","uk":"Ольга","en":"Olha"}'::jsonb, '{"pl":"Rekonstrukcja włosów","uk":"Реконструкція волосся","en":"Hair reconstruction"}'::jsonb, '{"pl":"Po rekonstrukcji moje włosy wreszcie przestały się puszyć i łamać. Do tego mogę porozmawiać po ukraińsku i mam pewność, że zostanę dobrze zrozumiana.","uk":"Після реконструкції моє волосся нарешті перестало пухнастися й ламатися. А ще можу поговорити українською і бути певною, що мене добре зрозуміють.","en":"After the reconstruction my hair finally stopped frizzing and breaking. And I can speak Ukrainian and be sure I am understood."}'::jsonb),
+  ('b0000000-0000-4000-8000-000000000004', 5, 4, null, '{"pl":"Marta","uk":"Марта","en":"Marta"}'::jsonb, '{"pl":"Szkolenie „Zrób sobie loki sama”","uk":"Урок «Зроби собі локони сама»","en":"“Do your own curls” lesson"}'::jsonb, '{"pl":"Po jednym spotkaniu robię piękne loki sama, w kwadrans. Wszystko pokazane krok po kroku i z cierpliwością. Polecam każdej dziewczynie!","uk":"Після однієї зустрічі роблю красиві локони сама за чверть години. Усе показано крок за кроком і з терпінням. Раджу кожній дівчині!","en":"After one lesson I make beautiful curls myself in fifteen minutes. Everything shown step by step and with patience. Highly recommend!"}'::jsonb)
+on conflict (id) do update set
+  rating = excluded.rating, sort_order = excluded.sort_order, avatar_url = excluded.avatar_url,
+  name = excluded.name, session = excluded.session, text = excluded.text;
+
+update public.schedule_settings set
+  working_hours = '{"1":null,"2":{"start":"09:00","end":"18:00"},"3":{"start":"09:00","end":"18:00"},"4":{"start":"10:00","end":"19:00"},"5":{"start":"09:00","end":"18:00"},"6":{"start":"09:00","end":"14:00"},"7":null}'::jsonb,
+  slot_step_min = 30,
+  booking_window_days = 60
+where id;

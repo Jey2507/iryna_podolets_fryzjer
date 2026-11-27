@@ -1,0 +1,17 @@
+# Netlify: збірка й публікація сайту. SPA-маршрути (/admin, /privacy) - у public/_redirects.
+# Змінні середовища (VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY, VITE_SITE_URL) задаються
+# в панелі Netlify: Site configuration -> Environment variables (див. docs/SETUP.md).
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # vite.config.js використовує import.meta.dirname (Node 20.11+)
+  NODE_VERSION = "22"
+
+# Адмінку не індексувати пошуковиками (на додачу до robots.txt).
+[[headers]]
+  for = "/admin*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

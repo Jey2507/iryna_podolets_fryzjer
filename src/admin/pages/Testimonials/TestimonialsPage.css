@@ -1,0 +1,22 @@
+.testimonial-admin__avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  overflow: hidden;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--c-bg-alt);
+  color: var(--c-muted);
+}
+
+.testimonial-admin__avatar--lg {
+  width: 64px;
+  height: 64px;
+}
+
+.testimonial-admin__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

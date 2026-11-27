@@ -1,0 +1,20 @@
+.services-admin__new {
+  margin-bottom: 28px;
+}
+
+.services-admin__group + .services-admin__group {
+  margin-top: 32px;
+}
+
+.services-admin__title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.services-admin__title .a-muted {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+}

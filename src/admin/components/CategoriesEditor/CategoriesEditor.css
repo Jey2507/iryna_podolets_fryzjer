@@ -1,0 +1,92 @@
+/* Редактор категорій (прайс і портфоліо) */
+.categories {
+  margin-bottom: 20px;
+}
+
+.categories .a-editor__meta {
+  overflow: hidden;
+  min-width: 0;
+  max-width: 60%;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.categories__hint {
+  font-size: 13px;
+}
+
+.categories__list {
+  display: grid;
+  gap: 10px;
+}
+
+.categories__row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 12px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-sm);
+  background: var(--c-bg);
+}
+
+.categories__row--new {
+  border-style: dashed;
+  background: transparent;
+}
+
+.categories__inputs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.categories__input {
+  position: relative;
+}
+
+.categories__input span {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  transform: translateY(-50%);
+  color: var(--c-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  pointer-events: none;
+}
+
+.categories__input .a-input {
+  min-height: 38px;
+  padding: 7px 10px 7px 36px;
+  background: var(--c-surface);
+  font-size: 14px;
+}
+
+.categories__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.categories__error {
+  grid-column: 1 / -1;
+}
+
+.categories__new {
+  display: grid;
+  gap: 8px;
+}
+
+@media (max-width: 900px) {
+  .categories__row {
+    grid-template-columns: 1fr;
+  }
+
+  .categories__inputs {
+    grid-template-columns: 1fr;
+  }
+}

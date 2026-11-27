@@ -1,0 +1,54 @@
+.lang-switcher {
+  --btn-w: 38px;
+  --btn-gap: 2px;
+  --pad: 3px;
+
+  position: relative;
+  display: inline-flex;
+  gap: var(--btn-gap);
+  padding: var(--pad);
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: 999px;
+  /* окрема група у View Transition - щоб під час зміни мови бігунок їхав, а не розчинявся */
+  view-transition-name: lang-switcher;
+}
+
+/* золотий «бігунок» під активною мовою */
+.lang-switcher::before {
+  content: '';
+  position: absolute;
+  top: var(--pad);
+  bottom: var(--pad);
+  left: var(--pad);
+  width: var(--btn-w);
+  border-radius: 999px;
+  background: var(--c-fill);
+  transform: translateX(calc(var(--active-index, 0) * (var(--btn-w) + var(--btn-gap))));
+  transition: transform 0.45s var(--ease);
+}
+
+.lang-switcher__btn {
+  position: relative;
+  z-index: 1;
+  width: var(--btn-w);
+  padding: 5px 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  opacity: 0.75;
+  transition:
+    color 0.35s var(--ease),
+    opacity 0.35s var(--ease);
+}
+
+.lang-switcher__btn:hover {
+  opacity: 1;
+}
+
+.lang-switcher__btn--active {
+  color: var(--c-on-fill);
+  opacity: 1;
+}

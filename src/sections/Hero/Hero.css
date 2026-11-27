@@ -1,0 +1,154 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100svh;
+  padding-block: calc(var(--header-h) + 40px) clamp(72px, 12vh, 128px);
+  overflow: hidden;
+  background: var(--c-dark);
+  color: var(--c-on-dark);
+}
+
+.hero__media {
+  position: absolute;
+  inset: 0;
+}
+
+.hero__image {
+  object-position: 70% 30%; /* обличчя/волосся праворуч, текст ліворуч */
+  animation: hero-zoom 14s var(--ease) both;
+}
+
+/* затемнення: зліва під текстом найгустіше, згори під хедером і знизу м'якше */
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(var(--c-dark-rgb), 0.92) 0%, rgba(var(--c-dark-rgb), 0.7) 40%, rgba(var(--c-dark-rgb), 0.1) 75%),
+    linear-gradient(180deg, rgba(var(--c-dark-rgb), 0.55) 0%, rgba(var(--c-dark-rgb), 0) 25%),
+    linear-gradient(0deg, rgba(var(--c-dark-rgb), 0.8) 0%, rgba(var(--c-dark-rgb), 0) 40%);
+}
+
+@media (max-width: 900px) {
+  .hero__overlay {
+    background:
+      linear-gradient(180deg, rgba(var(--c-dark-rgb), 0.6) 0%, rgba(var(--c-dark-rgb), 0.35) 35%),
+      linear-gradient(0deg, rgba(var(--c-dark-rgb), 0.95) 0%, rgba(var(--c-dark-rgb), 0.5) 65%);
+  }
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero__eyebrow {
+  margin-bottom: 20px;
+  color: var(--c-accent-soft);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.hero__title {
+  max-width: 900px;
+  font-size: clamp(48px, 8.4vw, 112px);
+  font-weight: 400;
+  line-height: 0.98;
+}
+
+/* рукописний золотий акцент, як «wymarzonego blondu» на флаєрі */
+.hero__title em {
+  display: inline-block;
+  color: var(--c-gold);
+  font-family: var(--font-script);
+  font-size: 1.05em;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+
+.hero__text {
+  max-width: 520px;
+  margin-top: 28px;
+  color: rgba(var(--c-on-dark-rgb), 0.82);
+  font-size: 18px;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 40px;
+}
+
+/* поява контенту «драбинкою» */
+.hero__animate {
+  animation: hero-fade-up 1s var(--ease) both;
+}
+
+.hero__animate:nth-child(1) { animation-delay: 0.2s; }
+.hero__animate:nth-child(2) { animation-delay: 0.35s; }
+.hero__animate:nth-child(3) { animation-delay: 0.5s; }
+.hero__animate:nth-child(4) { animation-delay: 0.65s; }
+
+.hero__scroll {
+  position: absolute;
+  right: var(--gutter);
+  bottom: clamp(72px, 12vh, 128px);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(var(--c-on-dark-rgb), 0.4);
+  border-radius: 50%;
+  transition: background-color 0.3s var(--ease);
+}
+
+.hero__scroll:hover {
+  background: rgba(var(--c-on-dark-rgb), 0.12);
+}
+
+.hero__scroll svg {
+  animation: hero-bounce 2.2s ease-in-out infinite;
+}
+
+@keyframes hero-zoom {
+  from { transform: scale(1.1); }
+  to { transform: scale(1); }
+}
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-bounce {
+  0%, 100% { transform: translateY(-3px); }
+  50% { transform: translateY(4px); }
+}
+
+@media (max-width: 900px) {
+  .hero__scroll {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero__text {
+    font-size: 16px;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+  }
+}

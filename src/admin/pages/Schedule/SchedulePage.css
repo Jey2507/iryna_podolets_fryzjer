@@ -1,0 +1,352 @@
+.schedule {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.schedule__settings {
+  grid-column: 1 / -1;
+}
+
+.schedule__error {
+  margin-bottom: 16px;
+}
+
+@media (max-width: 1000px) {
+  .schedule {
+    /* minmax(0, …): вміст не може розтягнути колонку ширше екрана */
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- календар ---------- */
+.calendar__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.calendar__title {
+  font-size: 28px;
+  text-transform: capitalize;
+}
+
+.calendar__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.calendar__weekday {
+  padding-bottom: 6px;
+  color: var(--c-muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.calendar__day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  aspect-ratio: 1;
+  min-height: 46px;
+  padding: 8px 4px 7px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-sm);
+  background: var(--c-surface);
+  transition:
+    border-color 0.2s var(--ease),
+    background-color 0.2s var(--ease);
+}
+
+.calendar__day:hover {
+  border-color: var(--c-accent);
+}
+
+.calendar__num {
+  font-weight: 600;
+  line-height: 1;
+}
+
+.calendar__day--past {
+  opacity: 0.45;
+}
+
+.calendar__day--closed {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--c-bg-alt),
+    var(--c-bg-alt) 5px,
+    var(--c-surface) 5px,
+    var(--c-surface) 10px
+  );
+  color: var(--c-muted);
+}
+
+.calendar__day--partial {
+  background: var(--c-bg-alt);
+}
+
+.calendar__day--today .calendar__num {
+  color: var(--c-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.calendar__day--selected,
+.calendar__day--selected:hover {
+  border-color: var(--c-accent);
+  box-shadow: 0 0 0 2px var(--c-accent);
+}
+
+.calendar__dots {
+  display: flex;
+  gap: 3px;
+  min-height: 7px;
+}
+
+.calendar__dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.calendar__dot--confirmed {
+  background: var(--c-accent);
+}
+
+.calendar__dot--pending {
+  border: 1.5px solid var(--c-accent);
+}
+
+/* Телефон: квадратні клітинки з min-height 46px не давали календарю стиснутись -
+   7 клітинок були ширші за екран і вся сторінка прокручувалась убік */
+@media (max-width: 640px) {
+  .calendar__title {
+    font-size: 22px;
+  }
+
+  .calendar__grid {
+    gap: 4px;
+  }
+
+  .calendar__day {
+    min-height: 0;
+    padding: 6px 2px 5px;
+  }
+
+  .calendar__num {
+    font-size: 14px;
+  }
+
+  .calendar__dot {
+    width: 5px;
+    height: 5px;
+  }
+
+  .calendar__dots {
+    gap: 2px;
+    min-height: 5px;
+  }
+
+  /* картки розкладу - менші внутрішні відступи */
+  .schedule .a-card {
+    padding: 18px 14px;
+  }
+}
+
+.calendar__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 18px;
+  color: var(--c-muted);
+  font-size: 13px;
+}
+
+.calendar__legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.calendar__swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--c-line);
+  border-radius: 4px;
+}
+
+.calendar__swatch--closed {
+  background: repeating-linear-gradient(-45deg, var(--c-bg-alt), var(--c-bg-alt) 3px, var(--c-line) 3px, var(--c-line) 6px);
+}
+
+.calendar__swatch--partial {
+  background: var(--c-bg-alt);
+}
+
+/* ---------- панель дня ---------- */
+.day-panel {
+  display: grid;
+  gap: 14px;
+}
+
+.day-panel__title {
+  margin-bottom: 4px;
+  font-size: 24px;
+}
+
+.day-panel__closed {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(var(--c-error-rgb), 0.4);
+  border-radius: var(--radius-sm);
+  background: rgba(var(--c-error-rgb), 0.08);
+}
+
+.day-panel__free {
+  color: var(--c-success);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.day-panel__timeline {
+  display: grid;
+}
+
+.day-item {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--c-line);
+}
+
+.day-item:last-child {
+  border-bottom: 0;
+}
+
+.day-item__time {
+  font-family: var(--font-display);
+  font-size: 20px;
+  white-space: nowrap;
+}
+
+.day-item__body {
+  display: grid;
+  min-width: 0;
+  font-size: 14px;
+}
+
+.day-item--off .day-item__time {
+  color: var(--c-muted);
+  text-decoration: line-through;
+}
+
+.day-panel__actions {
+  padding-top: 14px;
+  border-top: 1px dashed var(--c-line);
+}
+
+.day-panel__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.day-panel__row .a-field {
+  flex: 1 1 130px;
+}
+
+.day-panel__warning {
+  font-size: 13px;
+}
+
+/* ---------- графік роботи ---------- */
+.schedule__settings-hint {
+  margin-top: -6px;
+  font-size: 13px;
+}
+
+.week-hours {
+  display: grid;
+  gap: 8px;
+}
+
+.week-hours__row {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.week-hours__times {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.week-hours__times .a-input {
+  width: 130px;
+}
+
+.weekday-toggle {
+  min-width: 48px;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-sm);
+  background: var(--c-surface);
+  color: var(--c-muted);
+  font-weight: 600;
+  text-align: left;
+  transition:
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+
+.weekday-toggle--on {
+  border-color: var(--c-fill);
+  background: var(--c-fill);
+  color: var(--c-on-fill);
+}
+
+/* телефон: стоїть ПІСЛЯ базових правил, щоб перекривати їх */
+@media (max-width: 640px) {
+  /* рядок дня: час окремим рядком, довге ім'я переноситься */
+  .day-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .day-item__time {
+    grid-column: 1 / -1;
+  }
+
+  .day-item .a-badge {
+    justify-self: end;
+  }
+
+  .week-hours__row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .week-hours__times .a-input {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+}

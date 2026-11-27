@@ -1,0 +1,40 @@
+.login {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(var(--c-accent-rgb), 0.12), transparent 50%),
+    var(--c-bg);
+}
+
+.login__card {
+  display: grid;
+  gap: 18px;
+  width: 100%;
+  max-width: 400px;
+  padding: 40px 32px;
+  border-radius: var(--radius-lg);
+  background: var(--c-surface);
+  box-shadow: var(--shadow);
+}
+
+.login__mark {
+  color: var(--c-gold);
+}
+
+.login__title {
+  font-size: 30px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.login__title span {
+  display: block;
+  margin-top: 6px;
+  color: var(--c-accent);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+}

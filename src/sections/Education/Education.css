@@ -1,0 +1,84 @@
+.education__grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(48px, 8vw, 104px);
+  align-items: center;
+}
+
+/* фото в «арці», як круглі рамки на флаєрах */
+.education__photo {
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border: 1px solid rgba(var(--c-gold-rgb), 0.45);
+  border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.education .section-heading {
+  margin-bottom: 20px;
+}
+
+.education__lead {
+  color: var(--c-gold);
+  font-family: var(--font-script);
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.3;
+}
+
+.education__list {
+  display: grid;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.education__item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 16px;
+}
+
+/* іконка в тонкому золотому колі (стиль флаєра) */
+.education__icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(var(--c-gold-rgb), 0.6);
+  border-radius: 50%;
+  color: var(--c-gold);
+}
+
+.education__slogan {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(var(--c-gold-rgb), 0.25);
+  color: var(--c-on-dark-muted);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-style: italic;
+}
+
+.education__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+@media (max-width: 900px) {
+  .education__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .education__media {
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 640px) {
+  .education__actions .btn {
+    width: 100%;
+  }
+}

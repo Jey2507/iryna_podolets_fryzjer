@@ -1,0 +1,270 @@
+import { PGlite } from '@electric-sql/pglite'
+/**
+ * Сценарії бази даних на PGlite (справжній Postgres у WebAssembly) із заглушками Supabase
+ * (схеми auth / storage, ролі anon / authenticated, публікація realtime).
+ * Перевіряє запис на візит, RLS, time_off, RPC зайнятості, seed.
+ *
+ *   npm run test:db
+ *
+ * Додаєш/змінюєш SQL - додай сценарій сюди.
+ */
+import { readFileSync, readdirSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+
+const supabaseDir = fileURLToPath(new URL('..', import.meta.url))
+const migrations = readdirSync(supabaseDir + 'migrations').filter((f) => f.endsWith('.sql')).sort()
+const seedPath = supabaseDir + 'seed.sql'
+const db = new PGlite()
+const ADMIN = '11111111-1111-4111-8111-111111111111'
+let pass = 0
+let fail = 0
+const ok = (name, cond, extra = '') => {
+  cond ? pass++ : fail++
+  console.log(`${cond ? 'PASS' : 'FAIL'}  ${name}${extra && !cond ? '  -> ' + extra : ''}`)
+}
+
+await db.exec(`
+  create role anon nologin; create role authenticated nologin;
+  create schema auth; create schema storage;
+  create table auth.users (id uuid primary key);
+  create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
+  create table storage.buckets (id text primary key, name text, public boolean);
+  create table storage.objects (id uuid primary key default gen_random_uuid(), bucket_id text, name text);
+  alter table storage.objects enable row level security;
+  create publication supabase_realtime;
+  grant usage on schema public, auth to anon, authenticated;
+  alter default privileges in schema public grant all on tables to anon, authenticated;
+  alter default privileges in schema public grant all on functions to anon, authenticated;
+`)
+for (const file of migrations) await db.exec(readFileSync(supabaseDir + 'migrations/' + file, 'utf8'))
+await db.exec(readFileSync(seedPath, 'utf8'))
+await db.exec(readFileSync(seedPath, 'utf8')) // вдруге: має бути ідемпотентно
+await db.exec(`insert into auth.users values ('${ADMIN}'); insert into public.admins (user_id) values ('${ADMIN}');`)
+
+const count = async (t) => (await db.query(`select count(*)::int n from ${t}`)).rows[0].n
+ok('seed idempotent: services', (await count('public.services')) === 12)
+ok('seed idempotent: portfolio', (await count('public.portfolio_items')) === 9)
+ok('seed idempotent: testimonials', (await count('public.testimonials')) === 4)
+
+const asAnon = async (sql, params) => {
+  await db.exec(`set role anon; select set_config('request.jwt.claim.sub', '', false);`)
+  try {
+    return await db.query(sql, params)
+  } finally {
+    await db.exec('reset role')
+  }
+}
+const asAdmin = async (sql, params) => {
+  await db.exec(`set role authenticated; select set_config('request.jwt.claim.sub', '${ADMIN}', false);`)
+  try {
+    return await db.query(sql, params)
+  } finally {
+    await db.exec(`reset role; select set_config('request.jwt.claim.sub', '', false);`)
+  }
+}
+const err = async (fn) => {
+  try {
+    await fn()
+    return null
+  } catch (e) {
+    return e
+  }
+}
+
+// найближчі дні тижня (за Варшавою, з завтра)
+const day = async (isodow, skip = 0) =>
+  (
+    await db.query(
+      `select d::date::text as d
+       from generate_series((now() at time zone 'Europe/Warsaw')::date + 1, (now() at time zone 'Europe/Warsaw')::date + 30, interval '1 day') d
+       where extract(isodow from d) = $1 order by d offset $2 limit 1`,
+      [isodow, skip],
+    )
+  ).rows[0].d
+const tue = await day(2)
+const wed = await day(3)
+const mon = await day(1)
+const sat = await day(6)
+const fri = await day(5)
+const tue2 = await day(2, 1)
+const today = (await db.query(`select (now() at time zone 'Europe/Warsaw')::date::text d`)).rows[0].d
+
+const book = (date, time, service, extraCol, extraVal) =>
+  asAnon(
+    `insert into public.bookings (name, phone, email, service_id, visit_date, start_time, lang${extraCol ? ', ' + extraCol : ''})
+     values ('Anna', '+48 500 000 000', 'anna@example.com', $1, $2, $3, 'pl'${extraCol ? ', ' + extraVal : ''})`,
+    [service, date, time],
+  )
+const has = (e, code) => Boolean(e?.message?.includes(code))
+
+ok('anon books Tue 09:00 women-cut', !(await err(() => book(tue, '09:00', 'women-cut'))))
+const row = (
+  await db.query(
+    `select duration_min, end_time::text, service_title->>'pl' t, status from public.bookings where visit_date=$1 and start_time='09:00'`,
+    [tue],
+  )
+).rows[0]
+ok(
+  'duration/end/title taken from service',
+  row.duration_min === 60 && row.end_time === '10:00:00' && row.t === 'Strzyżenie damskie' && row.status === 'new',
+  JSON.stringify(row),
+)
+
+let e = await err(() => book(tue, '09:30', 'women-cut'))
+ok('overlap 09:30 rejected', has(e, 'SLOT_UNAVAILABLE'), e?.message)
+ok('adjacent 10:00 allowed', !(await err(() => book(tue, '10:00', 'toning'))))
+e = await err(() => book(mon, '10:00', 'toning'))
+ok('Monday (day off) rejected', has(e, 'SLOT_UNAVAILABLE'), e?.message)
+e = await err(() => book(today, '12:00', 'toning'))
+ok('today rejected (from tomorrow only)', has(e, 'BOOKING_DATE_INVALID'), e?.message)
+e = await err(() => book(wed, '10:15', 'toning'))
+ok('off-grid 10:15 rejected', has(e, 'SLOT_UNAVAILABLE'), e?.message)
+e = await err(() => book(sat, '13:00', 'updo'))
+ok('Sat 13:00 + 90 min past closing rejected', has(e, 'SLOT_UNAVAILABLE'), e?.message)
+ok('Sat 12:30 + 90 min = 14:00 allowed', !(await err(() => book(sat, '12:30', 'updo'))))
+e = await err(() => book(wed, '08:30', 'toning'))
+ok('before opening rejected', has(e, 'SLOT_UNAVAILABLE'), e?.message)
+e = await err(() => book(wed, '11:00', 'no-such'))
+ok('unknown service rejected', has(e, 'SERVICE_INVALID'), e?.message)
+e = await err(() => book(wed, '11:00', 'toning', 'status', `'confirmed'`))
+ok('anon cannot set status', /row-level security/.test(e?.message ?? ''), e?.message)
+e = await err(() => book(wed, '11:00', 'toning', 'admin_note', `'x'`))
+ok('anon cannot set admin_note', /row-level security/.test(e?.message ?? ''), e?.message)
+
+ok('anon duration override accepted as insert', !(await err(() => book(wed, '09:00', 'blond-lightening', 'duration_min', '15'))))
+const d2 = (await db.query(`select duration_min from public.bookings where visit_date=$1 and start_time='09:00'`, [wed])).rows[0]
+ok('  -> but duration forced to service value (240)', d2.duration_min === 240, JSON.stringify(d2))
+
+const sel = await asAnon(`select * from public.bookings`)
+ok('anon cannot read bookings', sel.rows.length === 0, String(sel.rows.length))
+
+const rpc = await asAnon(`select * from public.get_unavailable_intervals($1, $2)`, [tue, tue])
+ok(
+  'RPC returns only day/start/end (no personal data)',
+  rpc.rows.length === 2 && Object.keys(rpc.rows[0]).join() === 'day,start_time,end_time',
+  JSON.stringify(rpc.rows),
+)
+
+// time_off
+await asAdmin(`insert into public.time_off (starts_on, ends_on, note) values ($1, $1, 'urlop')`, [tue2])
+e = await err(() => book(tue2, '12:00', 'toning'))
+ok('whole-day time off blocks booking', has(e, 'SLOT_UNAVAILABLE'), e?.message)
+await asAdmin(`insert into public.time_off (starts_on, ends_on, start_time, end_time) values ($1, $1, '12:00', '13:00')`, [fri])
+e = await err(() => book(fri, '11:30', 'toning'))
+ok('partial time off blocks overlap', has(e, 'SLOT_UNAVAILABLE'), e?.message)
+ok('partial time off: 13:00 allowed', !(await err(() => book(fri, '13:00', 'toning'))))
+const rpc2 = await asAnon(
+  `select day::text, start_time::text, end_time::text from public.get_unavailable_intervals($1, $2)`,
+  [tue2, tue2],
+)
+ok('RPC: whole-day time off -> null times', rpc2.rows.length === 1 && rpc2.rows[0].start_time === null, JSON.stringify(rpc2.rows))
+// відпустка на кілька днів розгортається по днях
+await asAdmin(`insert into public.time_off (starts_on, ends_on) values ($1::date + 40, $1::date + 42)`, [today])
+const rpc3 = await asAnon(`select * from public.get_unavailable_intervals($1::date + 41, $1::date + 50)`, [today])
+ok('RPC: multi-day vacation clipped to range', rpc3.rows.length === 2, JSON.stringify(rpc3.rows))
+const anonTO = await asAnon(`select * from public.time_off`)
+ok('anon sees no time_off rows/notes', anonTO.rows.length === 0)
+e = await err(() => asAdmin(`insert into public.time_off (starts_on, ends_on, start_time, end_time) values ($1, $1::date + 1, '10:00', '11:00')`, [fri]))
+ok('hourly time off must be one day', e?.code === '23514', e?.message)
+
+// exclusion constraint: адмін обходить робочі години, але не накладання
+e = await err(() =>
+  asAdmin(
+    `insert into public.bookings (name, phone, email, service_id, visit_date, start_time) values ('Xena','+48 111 111 111','x@x.pl','toning',$1,'09:30')`,
+    [tue],
+  ),
+)
+ok('admin overlap blocked by exclusion constraint (23P01)', e?.code === '23P01', `${e?.code} ${e?.message}`)
+ok(
+  'admin can book outside working hours',
+  !(await err(() =>
+    asAdmin(
+      `insert into public.bookings (name, phone, email, service_id, visit_date, start_time) values ('Xena','+48 111 111 111','x@x.pl','toning',$1,'18:00')`,
+      [tue],
+    ),
+  )),
+)
+ok(
+  'admin can set own duration',
+  !(await err(() =>
+    asAdmin(
+      `insert into public.bookings (name, phone, email, service_id, visit_date, start_time, duration_min) values ('Xena','+48 111 111 111','x@x.pl','toning',$1,'19:00', 120)`,
+      [tue],
+    ),
+  )),
+)
+const own = (await db.query(`select end_time::text from public.bookings where visit_date=$1 and start_time='19:00'`, [tue])).rows[0]
+ok('  -> end_time = 21:00', own.end_time === '21:00:00', JSON.stringify(own))
+e = await err(() =>
+  asAdmin(
+    `insert into public.bookings (name, phone, email, service_id, visit_date, start_time, duration_min) values ('Xena','+48 111 111 111','x@x.pl','toning',$1,'23:00', 120)`,
+    [wed],
+  ),
+)
+ok('visit cannot cross midnight', e?.code === '23514', `${e?.code} ${e?.message}`)
+
+// відхилена заявка звільняє час; зсув на зайнятий час блокується
+await asAdmin(`update public.bookings set status='declined' where visit_date=$1 and start_time='09:00'`, [tue])
+ok('declined booking frees its time', !(await err(() => book(tue, '09:00', 'women-cut'))))
+ok('admin confirms booking', !(await err(() => asAdmin(`update public.bookings set status='confirmed' where visit_date=$1 and start_time='10:00'`, [tue]))))
+e = await err(() => asAdmin(`update public.bookings set start_time='09:30' where visit_date=$1 and start_time='10:00'`, [tue]))
+ok('moving a visit onto taken time is blocked', e?.code === '23P01', `${e?.code} ${e?.message}`)
+e = await err(() => asAdmin(`update public.bookings set status='new' where visit_date=$1 and start_time='09:00' and status='declined'`, [tue]))
+ok('reactivating a declined overlapping booking is blocked', e?.code === '23P01', `${e?.code} ${e?.message}`)
+
+// неактивна послуга
+await asAdmin(`update public.services set is_active=false where id='curls'`)
+e = await err(() => book(wed, '15:00', 'curls'))
+ok('inactive service rejected for anon', has(e, 'SERVICE_INVALID'), e?.message)
+const svc = await asAnon(`select count(*)::int n from public.services`)
+ok('anon sees only active services', svc.rows[0].n === 11, String(svc.rows[0].n))
+
+// валідація розкладу
+e = await err(() => asAdmin(`update public.schedule_settings set working_hours='{"1":{"start":"18:00","end":"09:00"}}'`))
+ok('invalid working_hours rejected', e?.code === '23514', e?.message)
+e = await err(() => asAdmin(`update public.schedule_settings set working_hours='{"8":null}'`))
+ok('unknown weekday key rejected', e?.code === '23514', e?.message)
+await asAnon(`update public.schedule_settings set slot_step_min=15`).catch(() => {})
+const step = (await db.query(`select slot_step_min from public.schedule_settings`)).rows[0].slot_step_min
+ok('anon cannot change schedule', step === 30, String(step))
+
+// email обов'язковий і валідний
+e = await err(() =>
+  asAnon(
+    `insert into public.bookings (name, phone, email, service_id, visit_date, start_time) values ('Anna','+48 500 000 000','bad','toning',$1,'15:00')`,
+    [wed],
+  ),
+)
+ok('bad email rejected', e?.code === '23514', e?.message)
+e = await err(() =>
+  asAnon(
+    `insert into public.bookings (name, phone, service_id, visit_date, start_time) values ('Anna','+48 500 000 000','toning',$1,'15:00')`,
+    [wed],
+  ),
+)
+ok('anon booking without email rejected', has(e, 'EMAIL_REQUIRED'), e?.message)
+ok(
+  'admin phone booking without email and without service (own duration)',
+  !(await err(() =>
+    asAdmin(
+      `insert into public.bookings (name, phone, visit_date, start_time, duration_min, status) values ('Ola','+48 600 000 000',$1,'16:00', 45, 'confirmed')`,
+      [wed],
+    ),
+  )),
+)
+e = await err(() =>
+  asAdmin(
+    `insert into public.bookings (name, phone, visit_date, start_time) values ('Ola','+48 600 000 000',$1,'17:00')`,
+    [wed],
+  ),
+)
+ok('admin booking without service needs duration', has(e, 'SERVICE_INVALID'), e?.message)
+
+// категорію з послугами видалити не можна
+e = await err(() => asAdmin(`delete from public.service_categories where id='coloring'`))
+ok('category with services is protected', e?.code === '23001', e?.message)
+e = await err(() => asAnon(`delete from public.services where id='toning'`))
+ok('anon cannot delete services', (await count('public.services')) === 12, e?.message)
+
+console.log(`\n${pass} passed, ${fail} failed`)
+process.exit(fail ? 1 : 0)

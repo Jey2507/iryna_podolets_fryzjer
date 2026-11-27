@@ -1,0 +1,172 @@
+/* ---------- колонки категорій (розподіл - splitIntoColumns у Services.jsx) ---------- */
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.services__col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.service-category {
+  padding: clamp(24px, 3vw, 40px);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-lg);
+  background: var(--c-surface);
+}
+
+.service-category__title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 8px;
+  font-size: clamp(28px, 3vw, 34px);
+}
+
+/* тонка золота лінія після назви категорії */
+.service-category__title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(var(--c-gold-rgb), 0.7), transparent);
+}
+
+/* ---------- рядок прайсу ---------- */
+.service-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 20px;
+  padding-block: 18px;
+  border-bottom: 1px solid var(--c-line);
+}
+
+.service-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.service-item__title {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.service-item__badge {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--c-fill);
+  color: var(--c-on-fill);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  vertical-align: 2px;
+}
+
+.service-item__description {
+  margin-top: 4px;
+  color: var(--c-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.service-item__duration {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  color: var(--c-muted);
+  font-size: 13px;
+}
+
+.service-item__side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  text-align: right;
+}
+
+.service-item__price {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.service-item__price-from {
+  margin-right: 6px;
+  color: var(--c-muted);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.service-item__book {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  color: var(--c-accent);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color 0.3s var(--ease);
+}
+
+.service-item__book svg {
+  transition: transform 0.3s var(--ease);
+}
+
+.service-item__book:hover {
+  color: var(--c-text);
+}
+
+.service-item__book:hover svg {
+  transform: translateX(3px);
+}
+
+.services__note {
+  max-width: 640px;
+  margin: 40px auto 0;
+  color: var(--c-muted);
+  font-size: 15px;
+  text-align: center;
+}
+
+/* одна колонка: обгортки колонок зникають, картки йдуть у початковому порядку (CSS order) */
+@media (max-width: 900px) {
+  .services__grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .services__col {
+    display: contents;
+  }
+}
+
+@media (max-width: 480px) {
+  .service-item {
+    grid-template-columns: 1fr;
+  }
+
+  .service-item__side {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 8px;
+    text-align: left;
+  }
+}

@@ -1,0 +1,134 @@
+.privacy {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ---------- верхня панель ---------- */
+.privacy__bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(var(--c-dark-rgb), 0.9);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 var(--c-line);
+  view-transition-name: site-header;
+}
+
+.privacy__bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-h);
+}
+
+.privacy__logo {
+  display: inline-flex;
+}
+
+/* ---------- текст ---------- */
+.privacy__main {
+  flex: 1;
+  max-width: 820px;
+  padding-block: 48px 96px;
+}
+
+.privacy__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 32px;
+  color: var(--c-muted);
+  font-size: 15px;
+  font-weight: 500;
+  transition: color 0.3s var(--ease);
+}
+
+.privacy__back:hover {
+  color: var(--c-accent);
+}
+
+.privacy__title {
+  font-size: clamp(40px, 6vw, 64px);
+}
+
+.privacy__updated {
+  margin-top: 12px;
+  color: var(--c-muted);
+  font-size: 14px;
+}
+
+.privacy__intro {
+  margin-top: 28px;
+  padding: 20px 24px;
+  border-left: 3px solid var(--c-accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--c-bg-alt);
+  font-size: 17px;
+}
+
+.privacy__section {
+  margin-top: 44px;
+}
+
+.privacy__heading {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 14px;
+  font-size: clamp(26px, 3.4vw, 32px);
+}
+
+.privacy__heading span {
+  color: var(--c-accent);
+  font-size: 0.7em;
+  font-style: italic;
+}
+
+.privacy__section p {
+  color: #3d3335;
+}
+
+.privacy__section p + p,
+.privacy__list + p,
+.privacy__section p + .privacy__list {
+  margin-top: 12px;
+}
+
+.privacy__section a {
+  color: var(--c-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.privacy__list {
+  display: grid;
+  gap: 6px;
+  padding-left: 4px;
+}
+
+.privacy__list li {
+  position: relative;
+  padding-left: 22px;
+  color: #3d3335;
+}
+
+.privacy__list li::before {
+  content: '';
+  position: absolute;
+  top: 0.7em;
+  left: 2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c-accent);
+}
+
+.privacy__footer {
+  padding-block: 24px 32px;
+  background: var(--c-dark);
+  color: var(--c-on-dark-muted);
+  font-size: 13px;
+}

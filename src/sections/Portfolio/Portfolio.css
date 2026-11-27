@@ -1,0 +1,177 @@
+.portfolio__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0 40px;
+  margin-bottom: clamp(32px, 5vw, 56px);
+}
+
+.portfolio__head .section-heading {
+  margin-bottom: 24px;
+}
+
+/* ---------- фільтр ---------- */
+.portfolio-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.portfolio-filter__btn {
+  padding: 9px 18px;
+  border: 1px solid var(--c-line);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 500;
+  transition:
+    background-color 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    color 0.3s var(--ease);
+}
+
+.portfolio-filter__btn:hover {
+  border-color: var(--c-text);
+}
+
+.portfolio-filter__btn--active,
+.portfolio-filter__btn--active:hover {
+  border-color: var(--c-fill);
+  background: var(--c-fill);
+  color: var(--c-on-fill);
+}
+
+/* ---------- сітка ---------- */
+.portfolio__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: clamp(200px, 22vw, 290px);
+  grid-auto-flow: dense;
+  gap: 16px;
+}
+
+/* Фолбек для браузерів без View Transitions: нові плитки просто з'являються з анімацією. */
+@supports not (view-transition-name: none) {
+  .portfolio-item {
+    animation: portfolio-in 0.6s var(--ease) both;
+  }
+}
+
+.portfolio-item--tall {
+  grid-row: span 2;
+}
+
+.portfolio-item--wide {
+  grid-column: span 2;
+}
+
+.portfolio-item__btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--c-line);
+  text-align: left;
+}
+
+.portfolio-item__btn .photo {
+  transition:
+    opacity 0.8s var(--ease),
+    transform 1s var(--ease);
+}
+
+.portfolio-item__btn:hover .photo,
+.portfolio-item__btn:focus-visible .photo {
+  transform: scale(1.06);
+}
+
+.portfolio-item__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px;
+  background: linear-gradient(0deg, rgba(var(--c-dark-rgb), 0.75) 0%, rgba(var(--c-dark-rgb), 0) 55%);
+  color: var(--c-on-dark);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+
+.portfolio-item__btn:hover .portfolio-item__overlay,
+.portfolio-item__btn:focus-visible .portfolio-item__overlay {
+  opacity: 1;
+}
+
+.portfolio-item__category {
+  display: block;
+  color: var(--c-accent-soft);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.portfolio-item__title {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1.1;
+}
+
+.portfolio-item__icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--c-on-dark);
+  color: var(--c-dark);
+}
+
+@keyframes portfolio-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 800px) {
+  .portfolio__grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 44vw;
+    gap: 10px;
+  }
+
+  .portfolio-item__btn {
+    border-radius: var(--radius-sm);
+  }
+
+  /* на тач-екранах ховеру немає - показуємо підпис одразу, але скромніше */
+  .portfolio-item__overlay {
+    opacity: 1;
+    padding: 14px;
+  }
+
+  .portfolio-item__icon,
+  .portfolio-item__category {
+    display: none;
+  }
+
+  .portfolio-item__title {
+    font-size: 18px;
+  }
+}

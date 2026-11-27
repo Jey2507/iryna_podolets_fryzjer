@@ -1,0 +1,78 @@
+.portfolio-admin__upload {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.portfolio-admin__upload .a-field {
+  flex: 0 1 260px;
+}
+
+.portfolio-admin__tip {
+  flex-basis: 100%;
+  font-size: 13px;
+}
+
+.portfolio-admin__error {
+  margin-bottom: 16px;
+}
+
+.portfolio-admin__filter {
+  margin-bottom: 10px;
+}
+
+.portfolio-admin__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 18px;
+  margin-top: 14px;
+}
+
+.portfolio-admin__card {
+  overflow: hidden;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  background: var(--c-surface);
+  transition: opacity 0.3s var(--ease);
+}
+
+.portfolio-admin__card--hidden .portfolio-admin__image img {
+  opacity: 0.45;
+}
+
+.portfolio-admin__image {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--c-bg-alt);
+}
+
+.portfolio-admin__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.portfolio-admin__image .a-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+}
+
+.portfolio-admin__body {
+  gap: 12px;
+  padding: 14px;
+}
+
+.portfolio-admin__body .a-input {
+  min-height: 38px;
+  padding: 7px 10px;
+  font-size: 14px;
+}
+
+.portfolio-admin__title {
+  gap: 8px;
+  justify-items: start;
+}
+

@@ -1,0 +1,281 @@
+.bookings__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.bookings__search {
+  position: relative;
+  flex: 0 1 320px;
+  color: var(--c-muted);
+}
+
+.bookings__search svg {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+}
+
+.bookings__search .a-input {
+  padding-left: 38px;
+}
+
+.bookings__error {
+  margin-bottom: 16px;
+}
+
+.bookings__list {
+  display: grid;
+  /* minmax(0, 1fr): довгий email/коментар не розтягує картку ширше екрана */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+/* ---------- картка заявки ---------- */
+.booking-card {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  background: var(--c-surface);
+}
+
+.booking-card--new {
+  border-color: rgba(var(--c-accent-rgb), 0.45);
+  box-shadow: 0 0 0 3px rgba(var(--c-accent-rgb), 0.06);
+}
+
+.booking-card__when {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px;
+  background: var(--c-bg-alt);
+}
+
+.booking-card--new .booking-card__when {
+  background: rgba(var(--c-accent-rgb), 0.08);
+}
+
+.booking-card__date {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.booking-card__time {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.booking-card__duration {
+  color: var(--c-muted);
+  font-size: 13px;
+}
+
+/* перенесення візиту */
+.booking-card__email-hint {
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.booking-card__reschedule {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 10px;
+  padding: 14px;
+  border: 1px dashed var(--c-line);
+  border-radius: var(--radius-sm);
+}
+
+/* ручний запис */
+.manual-booking {
+  margin-bottom: 24px;
+}
+
+.manual-booking__hint {
+  margin-top: -6px;
+  font-size: 13px;
+}
+
+.manual-booking__when {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 640px) {
+  .booking-card__reschedule,
+  .manual-booking__when {
+    grid-template-columns: 1fr;
+  }
+}
+
+.booking-card__body {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 20px 22px;
+}
+
+.booking-card__name {
+  min-width: 0;
+  font-size: 26px;
+  overflow-wrap: anywhere;
+}
+
+.booking-card__service {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--c-muted);
+}
+
+.booking-card__lang {
+  padding: 1px 7px;
+  border: 1px solid var(--c-line);
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.booking-card__contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.booking-card__contacts a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.booking-card__contacts svg {
+  flex-shrink: 0;
+}
+
+.booking-card__contacts a:hover {
+  color: var(--c-accent);
+}
+
+.booking-card__contacts svg {
+  color: var(--c-accent);
+}
+
+.booking-card__comment {
+  padding: 10px 14px;
+  border-left: 3px solid var(--c-accent-soft);
+  background: var(--c-bg);
+  font-style: italic;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.booking-card__note textarea {
+  min-height: 0;
+  font-size: 14px;
+}
+
+.booking-card__footer {
+  margin-top: 4px;
+}
+
+.booking-card__created {
+  color: var(--c-muted);
+  font-size: 12px;
+}
+
+@media (max-width: 640px) {
+  .bookings__search {
+    flex-basis: 100%;
+  }
+
+  .booking-card {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-card__when {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px;
+    padding: 14px 18px;
+  }
+
+  .booking-card__time {
+    font-size: 24px;
+  }
+
+  .booking-card__body {
+    padding: 16px;
+  }
+
+  .booking-card__name {
+    font-size: 22px;
+  }
+
+  .booking-card__contacts {
+    flex-direction: column;
+  }
+
+  .booking-card__created {
+    width: 100%;
+  }
+}
+
+/* ---------- таблиця клієнтів ---------- */
+.clients {
+  overflow-x: auto;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  background: var(--c-surface);
+}
+
+.clients__table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.clients__table th,
+.clients__table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--c-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.clients__table th {
+  background: var(--c-bg-alt);
+  color: var(--c-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.clients__table tr:last-child td {
+  border-bottom: 0;
+}
+
+.clients__name {
+  font-weight: 600;
+}
+
+.clients__table a:hover {
+  color: var(--c-accent);
+}
