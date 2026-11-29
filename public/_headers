@@ -1,0 +1,6 @@
+# Cloudflare Pages (і Netlify теж розуміє цей формат): HTTP-заголовки для шляхів.
+# Адмінку не індексувати пошуковиками (на додачу до Disallow у robots.txt).
+/admin
+  X-Robots-Tag: noindex, nofollow
+/admin/*
+  X-Robots-Tag: noindex, nofollow

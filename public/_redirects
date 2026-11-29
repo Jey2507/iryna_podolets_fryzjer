@@ -1,4 +1,4 @@
-# Netlify: окремі маршрути - це той самий index.html (маршрут обробляє src/Root.jsx)
+# Cloudflare Pages і Netlify: окремі маршрути - це той самий index.html (маршрут обробляє src/Root.jsx)
 /admin     /index.html   200
 /admin/*   /index.html   200
 /privacy   /index.html   200

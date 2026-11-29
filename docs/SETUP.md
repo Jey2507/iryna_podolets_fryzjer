@@ -49,7 +49,7 @@ VITE_SUPABASE_ANON_KEY=sb_publishable_...
 
 `npm run dev` → `http://localhost:5173/admin`.
 
-> Ключ `service_role` / `secret` **ніколи** не потрапляє в `.env.local`, у Netlify чи в чат: він дає повний доступ до бази.
+> Ключ `service_role` / `secret` **ніколи** не потрапляє в `.env.local`, у Cloudflare, Netlify чи в чат: він дає повний доступ до бази.
 
 ---
 
@@ -148,36 +148,54 @@ Update потрібен для листів клієнткам (підтверд
 
 ---
 
-## 6. Публікація (Netlify + домен)
+## 6. Публікація (Cloudflare Pages + домен)
 
-Хостинг - **Netlify**: безкоштовний план дозволяє комерційні сайти (безкоштовний Vercel - ні).
-Налаштування збірки - у `netlify.toml`, маршрути `/admin` і `/privacy` - у `public/_redirects`.
+Хостинг - **Cloudflare Pages**: безкоштовно, комерційні сайти дозволені, без рекламних плашок
+(безкоштовний Netlify показує «Powered by Netlify», безкоштовний Vercel забороняє комерційні сайти).
+Маршрути `/admin` і `/privacy` - у `public/_redirects`, noindex адмінки - у `public/_headers`
+(обидва файли розуміють і Cloudflare, і Netlify; `netlify.toml` лишається на випадок повернення на Netlify).
 
-1. Код у репозиторії на GitHub (коміт і push).
-2. [netlify.com](https://www.netlify.com) → реєстрація на email салону →
-   **Add new project → Import an existing project → GitHub** → дозволити доступ до репозиторію → обрати його.
-3. Project name: напр. `irynapodolets-fryzjer` (адреса буде `https://irynapodolets-fryzjer.netlify.app`).
-   Build command і publish directory підтягнуться з `netlify.toml`.
-4. **Environment variables → Add**: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (як у `.env.local`).
-   `VITE_SITE_URL` додати пізніше, коли буде домен.
-5. **Deploy**. Кожен push у `main` далі публікується автоматично.
-6. Supabase → **Edge Functions → Secrets**: `SITE_URL` = адреса сайту (поки `https://<назва>.netlify.app`),
-   з'явиться кнопка «Відкрити в адмінці» в Telegram.
-7. Supabase → **Authentication → URL Configuration** → **Site URL** = та сама адреса.
+### 6.1. Сайт на Cloudflare Pages
 
-Коли буде домен:
+1. [dash.cloudflare.com](https://dash.cloudflare.com) → реєстрація на email салону, план **Free**.
+2. **Workers & Pages → Create → Pages → Import an existing Git repository** (Connect to Git) → GitHub →
+   дозволити доступ лише до репозиторію `iryna_podolets_fryzjer` → обрати його → **Begin setup**.
+3. Налаштування:
 
-1. Netlify → **Domain management → Add a domain** → прописати в панелі реєстратора DNS-записи, які покаже Netlify.
-   HTTPS-сертифікат Netlify видає сам.
-2. Netlify → Environment variables: `VITE_SITE_URL` = `https://<домен>` (без `/` у кінці) → **Trigger deploy**.
-3. Оновити `SITE_URL` у Supabase і Site URL в Authentication на домен:
+   | Поле | Значення |
+   |---|---|
+   | Project name | `irynapodolets-fryzjer` (адреса `https://irynapodolets-fryzjer.pages.dev`) |
+   | Production branch | `main` |
+   | Framework preset | **React (Vite)** або None |
+   | Build command | `npm run build` |
+   | Build output directory | `dist` |
 
-   ```powershell
-   npx supabase secrets set SITE_URL=https://<домен>
-   ```
+4. **Environment variables** (Production):
+   `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (як у `.env.local`), `NODE_VERSION` = `22`.
+5. **Save and Deploy**. Далі кожен push у `main` публікується автоматично.
+6. Supabase → **Edge Functions → Secrets**: `SITE_URL` = `https://<проєкт>.pages.dev`;
+   **Authentication → URL Configuration → Site URL** = та сама адреса.
+7. Перевірити сайт, `/admin`, тестовий запис (Telegram з кнопкою). Потім видалити проєкт на Netlify,
+   щоб не було двох копій сайту.
 
+### 6.2. Домен
+
+Домен `.pl` купується в польського реєстратора (напр. **OVH**): Cloudflare `.pl` не продає.
+Власник домену (abonent) - JDG Ірини, акаунт реєстратора на email салону, автопродовження увімкнене,
+нічого не докуповувати (хостинг, пошта, SSL не потрібні).
+
+1. Cloudflare → **Add a domain** (Onboard a domain) → домен → план **Free** → Cloudflare покаже два **nameservers**.
+2. Панель OVH → домен → **DNS servers** → замінити стандартні сервери на два від Cloudflare.
+   Активація від кількох хвилин до 24 годин, Cloudflare надішле лист, коли домен активний.
+3. Cloudflare → **Workers & Pages → проєкт → Custom domains → Set up a custom domain** →
+   `домен.pl`, потім ще раз `www.домен.pl`. DNS-записи і HTTPS Cloudflare створить сам.
+4. Pages → **Settings → Environment variables**: `VITE_SITE_URL` = `https://домен.pl` → **Retry deployment**
+   (або будь-який push) - з'являться canonical, og:url і sitemap.xml.
+5. Supabase: `SITE_URL` = `https://домен.pl`, **Site URL** в Authentication - теж.
    (Не ставте `localhost`: Telegram не приймає такі посилання в кнопках.)
-4. [Google Search Console](https://search.google.com/search-console): додати домен, надіслати `https://<домен>/sitemap.xml`.
+6. Листи клієнткам: розділ 5.5 (Resend). DNS-записи Resend додаються в **Cloudflare → DNS**, не в OVH;
+   для них вимкнути помаранчеву хмарку (**DNS only**).
+7. [Google Search Console](https://search.google.com/search-console): додати домен, надіслати `https://домен.pl/sitemap.xml`.
    Окремо створити **Google Business Profile** (картка в Картах).
 
 ---

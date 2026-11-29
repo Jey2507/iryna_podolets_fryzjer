@@ -58,7 +58,7 @@ npm run test:db  # сценарії бази на PGlite (supabase/tests/db.test
 | 3 | Нова схема БД (інтервали, категорії послуг, time_off), RLS, тригер, RPC, seed-генератор, тести PGlite | готово |
 | 4 | Адмінка під нову схему: заявки (ручний запис, перенесення), розклад (графік, time_off), прайс з категоріями | готово |
 | 5 | Telegram + листи клієнтці (одна Edge Function), SETUP.md, SEO (OG, JSON-LD HairSalon, robots, sitemap) | готово; функція задеплоєна, Telegram працює; листи чекають домен (Resend) |
-| 6 | Запуск: Netlify (https://irynapodolets-fryzjer.netlify.app, видимість: Private лише для previews), домен, Resend-домен, справжній контент | Netlify і Telegram працюють; домен, Resend і контент - ні |
+| 6 | Запуск: переїзд з Netlify (https://irynapodolets-fryzjer.netlify.app, безкоштовно показує плашку «Powered by Netlify») на Cloudflare Pages, домен .pl з OVH (DNS у Cloudflare), Resend, справжній контент | Telegram працює; Cloudflare, домен, Resend і контент - ні |
 
 Supabase для цього сайту - **окремий акаунт на email салону** (`irynapodoletsfryzjer@gmail.com`),
 проєкт `vpxjyrfczdpztimaxgiq` (Frankfurt); нічого не брати з проєкту arrlei.
@@ -95,8 +95,9 @@ supabase/
     emailTexts.ts        тексти листів pl/uk/en (confirmed, rescheduled, declined, cancelled)
     shared.ts            типи, SALON (дублює контакти з src/data/site.js!), форматування дат
 scripts/vite-plugin-seo.js  OG/Twitter, JSON-LD HairSalon, robots.txt, sitemap.xml з src/data + pl-словника
-docs/SETUP.md            інструкція з налаштування (Supabase, функція, Telegram, Resend, Netlify)
-netlify.toml + public/_redirects   хостинг Netlify: збірка, SPA-маршрути /admin і /privacy, noindex адмінки
+docs/SETUP.md            інструкція з налаштування (Supabase, функція, Telegram, Resend, Cloudflare Pages, домен)
+public/_redirects, _headers   SPA-маршрути /admin і /privacy, noindex адмінки (Cloudflare Pages і Netlify)
+netlify.toml         збірка на Netlify (запасний хостинг; основний - Cloudflare Pages, налаштування в панелі)
 vercel.json          запасний варіант (Vercel), той самий набір маршрутів
 ```
 

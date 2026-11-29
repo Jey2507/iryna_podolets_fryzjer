@@ -402,7 +402,7 @@ const en = {
               'Supabase: stores bookings (servers in Frankfurt, Germany, EU);',
               'Telegram: the hairdresser receives a notification about a new booking;',
               'Resend: sends the confirmation, time change or cancellation of your appointment to your email;',
-              'Netlify: website hosting; its technical logs may contain your IP address.',
+              'Cloudflare: website hosting; its technical logs may contain your IP address.',
             ],
           },
           'Some of these services may process data outside the EU. Images on the website may also be loaded from external servers that see your IP address.',

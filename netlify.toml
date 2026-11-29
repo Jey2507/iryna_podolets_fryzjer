@@ -10,8 +10,4 @@
   # vite.config.js використовує import.meta.dirname (Node 20.11+)
   NODE_VERSION = "22"
 
-# Адмінку не індексувати пошуковиками (на додачу до robots.txt).
-[[headers]]
-  for = "/admin*"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
+# noindex адмінки - у public/_headers (спільний для Netlify і Cloudflare Pages).

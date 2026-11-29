@@ -402,7 +402,7 @@ const pl = {
               'Supabase: przechowuje rezerwacje (serwery we Frankfurcie, Niemcy, UE);',
               'Telegram: fryzjerka otrzymuje powiadomienie o nowej rezerwacji;',
               'Resend: wysyła na Twój email potwierdzenie, zmianę terminu lub odwołanie wizyty;',
-              'Netlify: hosting strony; jego logi techniczne mogą zawierać Twój adres IP.',
+              'Cloudflare: hosting strony; jego logi techniczne mogą zawierać Twój adres IP.',
             ],
           },
           'Niektóre z tych usług mogą przetwarzać dane poza UE. Zdjęcia na stronie mogą być też ładowane z zewnętrznych serwerów, które widzą Twój adres IP.',
