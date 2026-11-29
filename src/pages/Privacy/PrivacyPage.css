@@ -87,7 +87,7 @@
 }
 
 .privacy__section p {
-  color: #3d3335;
+  color: var(--c-text);
 }
 
 .privacy__section p + p,
@@ -112,7 +112,7 @@
 .privacy__list li {
   position: relative;
   padding-left: 22px;
-  color: #3d3335;
+  color: var(--c-text);
 }
 
 .privacy__list li::before {

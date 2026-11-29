@@ -5,7 +5,7 @@ import { stockPhoto } from '../utils/image.js'
  * у словниках src/i18n/locales/*.js.
  *
  * Контакти й адреса - з візитки. ПЛЕЙСХОЛДЕРИ (замінити перед запуском):
- * фото, статистика, email, Facebook.
+ * фото, статистика, Facebook.
  */
 
 /** Ім'я-бренд латиницею, як на флаєрах та в Instagram (українською в словнику: t.stylist.name). */
@@ -33,7 +33,7 @@ export const stats = [
 export const contacts = {
   phone: '692 046 024',
   phoneHref: 'tel:+48692046024',
-  email: 'kontakt@example.com', // ПЛЕЙСХОЛДЕР
+  email: 'irynapodoletsfryzjer@gmail.com',
   address: 'ul. Paderewskiego 47/U1, Rzeszów',
   /** Звичайне посилання на Google Maps (не iframe: вбудована карта передавала б дані відвідувачів Google). */
   mapsHref: 'https://www.google.com/maps/search/?api=1&query=Paderewskiego+47%2FU1+Rzesz%C3%B3w',

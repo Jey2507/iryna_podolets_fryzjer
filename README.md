@@ -4,7 +4,7 @@
 на візит і адмінка для власниці (`/admin`). Мови сайту: польська (за замовчуванням), українська, англійська.
 Адмінка лише українською.
 
-- Сайт: https://irynapodolets-fryzjer.netlify.app (тимчасово, планується переїзд на Cloudflare і власний домен `.pl`)
+- Сайт: https://iryna-podolets-fryzjer.irynapodoletsfryzjer.workers.dev (Cloudflare; тимчасова адреса до купівлі домену `.pl`)
 - Стек: React 19 + Vite 8 (чистий JS), Supabase (Postgres, Auth, Storage, Edge Function), звичайний CSS
 
 ## Де що живе
@@ -13,7 +13,7 @@
 |---|---|---|
 | GitHub `Jey2507/iryna_podolets_fryzjer` | код; push у `main` = автоматична публікація | власник репозиторію |
 | Supabase, проєкт `vpxjyrfczdpztimaxgiq` (Frankfurt) | база, вхід в адмінку, фото, функція сповіщень | email салону |
-| Netlify -> Cloudflare (`wrangler.jsonc`) | хостинг сайту | email салону |
+| Cloudflare Workers `iryna-podolets-fryzjer` (`wrangler.jsonc`) | хостинг сайту | email салону |
 | Telegram-бот | сповіщення Ірині про нові заявки | |
 | Resend (ще не підключено) | листи клієнткам, потрібен домен | email салону |
 

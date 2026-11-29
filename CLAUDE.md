@@ -58,7 +58,7 @@ npm run test:db  # сценарії бази на PGlite (supabase/tests/db.test
 | 3 | Нова схема БД (інтервали, категорії послуг, time_off), RLS, тригер, RPC, seed-генератор, тести PGlite | готово |
 | 4 | Адмінка під нову схему: заявки (ручний запис, перенесення), розклад (графік, time_off), прайс з категоріями | готово |
 | 5 | Telegram + листи клієнтці (одна Edge Function), SETUP.md, SEO (OG, JSON-LD HairSalon, robots, sitemap) | готово; функція задеплоєна, Telegram працює; листи чекають домен (Resend) |
-| 6 | Запуск: переїзд з Netlify (https://irynapodolets-fryzjer.netlify.app, безкоштовно показує плашку «Powered by Netlify») на Cloudflare (Workers зі статичними файлами, `wrangler.jsonc`), домен .pl з OVH (DNS у Cloudflare), Resend, справжній контент | Telegram працює; Cloudflare, домен, Resend і контент - ні |
+| 6 | Запуск: хостинг Cloudflare (https://iryna-podolets-fryzjer.irynapodoletsfryzjer.workers.dev, Worker `iryna-podolets-fryzjer`, автодеплой з main; Netlify-проєкт видалено 2026-11-29, netlify.toml лишився як запасний варіант), домен .pl з OVH (DNS у Cloudflare), Resend, справжній контент | Cloudflare і Telegram працюють; домен, Resend і контент - ні |
 
 Supabase для цього сайту - **окремий акаунт на email салону** (`irynapodoletsfryzjer@gmail.com`),
 проєкт `vpxjyrfczdpztimaxgiq` (Frankfurt); нічого не брати з проєкту arrlei.
@@ -308,7 +308,7 @@ admin/
 Instagram, перелік послуг і навчання, слогани, стиль.
 
 - **Години роботи**: `t.contacts.workingHours` у словниках і `defaultSchedule.workingHours` у `data/booking.js`.
-- **Email і Facebook**: `contacts.email`, `socials` у `data/site.js`.
+- **Facebook**: `socials` у `data/site.js` (email уже справжній: irynapodoletsfryzjer@gmail.com).
 - **Логотип**: `LogoMark` це спрощена копія; потрібен оригінальний векторний файл (у дизайнера/друкарні).
 - **Фото** майстрині (Hero, About, Education) і робіт (портфоліо): стокові з Unsplash.
   На флаєрах є її фото, але для сайту потрібні оригінали у високій якості.
