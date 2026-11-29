@@ -4,8 +4,8 @@
 // бо Vite вбудовує їх під час збірки, а не під час роботи сайту.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "irynapodolets-fryzjer",
-  "compatibility_date": "2026-11-01",
+  "name": "iryna-podolets-fryzjer",
+  "compatibility_date": "2026-05-01",
   "assets": {
     "directory": "./dist",
     // Будь-яка невідома адреса (/admin, /privacy) віддає index.html, маршрут обирає src/Root.jsx.

@@ -96,7 +96,8 @@ supabase/
     shared.ts            типи, SALON (дублює контакти з src/data/site.js!), форматування дат
 scripts/vite-plugin-seo.js  OG/Twitter, JSON-LD HairSalon, robots.txt, sitemap.xml з src/data + pl-словника
 docs/SETUP.md            інструкція з налаштування (Supabase, функція, Telegram, Resend, Cloudflare, домен)
-public/_redirects, _headers   SPA-маршрути /admin і /privacy, noindex адмінки (Cloudflare і Netlify)
+public/_headers      noindex адмінки (Cloudflare і Netlify). SPA-маршрути: Cloudflare - not_found_handling у wrangler.jsonc,
+                     Netlify - [[redirects]] у netlify.toml. public/_redirects НЕ створювати: Cloudflare бачить там цикл і падає
 wrangler.jsonc       Cloudflare: публікувати dist/, режим SPA; name = назва проєкту в панелі
 netlify.toml         збірка на Netlify (запасний хостинг; основний - Cloudflare)
 vercel.json          запасний варіант (Vercel), той самий набір маршрутів
@@ -297,7 +298,7 @@ admin/
   Карту робити статичною картинкою з посиланням на Google Maps, а не iframe (iframe передає дані Google).
   Аналітика/реклама з cookies потребуватиме банера згоди.
 - Шрифти лише self-hosted (`styles/fonts.css`), не повертати Google Fonts.
-- Новий маршрут-сторінка = регулярка в `Root.jsx` + рядок у `public/_redirects` (і `vercel.json`).
+- Новий маршрут-сторінка = регулярка в `Root.jsx` + перевірити, що Cloudflare (SPA-режим) його віддає; для Netlify - `[[redirects]]` у `netlify.toml`, для Vercel - `vercel.json`.
 
 ## Що є плейсхолдером (замінити перед запуском)
 

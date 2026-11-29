@@ -14,7 +14,7 @@ const getPrivacyMeta = (t) => t.privacy.meta
  *   /admin   -> адмінка
  *   /privacy -> політика конфіденційності
  *   інше     -> лендінг
- * Нові маршрути також додати у vercel.json та public/_redirects.
+ * Нові маршрути: Cloudflare віддає їх сам (SPA-режим у wrangler.jsonc); для Netlify - netlify.toml, для Vercel - vercel.json.
  */
 export default function Root() {
   const path = window.location.pathname

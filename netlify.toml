@@ -1,4 +1,4 @@
-# Netlify: збірка й публікація сайту. SPA-маршрути (/admin, /privacy) - у public/_redirects.
+# Netlify (запасний хостинг; основний - Cloudflare, див. wrangler.jsonc).
 # Змінні середовища (VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY, VITE_SITE_URL) задаються
 # в панелі Netlify: Site configuration -> Environment variables (див. docs/SETUP.md).
 
@@ -10,4 +10,21 @@
   # vite.config.js використовує import.meta.dirname (Node 20.11+)
   NODE_VERSION = "22"
 
-# noindex адмінки - у public/_headers (спільний для Netlify і Cloudflare Pages).
+# SPA-маршрути: /admin і /privacy - це той самий index.html (маршрут обирає src/Root.jsx).
+# Тут, а не в public/_redirects: Cloudflare читає _redirects і вважає ці правила циклом.
+[[redirects]]
+  from = "/admin"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/*"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/privacy"
+  to = "/index.html"
+  status = 200
+
+# noindex адмінки - у public/_headers (спільний для Netlify і Cloudflare).

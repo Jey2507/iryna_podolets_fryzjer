@@ -152,8 +152,8 @@ Update потрібен для листів клієнткам (підтверд
 
 Хостинг - **Cloudflare** (Workers зі статичними файлами): безкоштовно, комерційні сайти дозволені, без рекламних плашок
 (безкоштовний Netlify показує «Powered by Netlify», безкоштовний Vercel забороняє комерційні сайти).
-Маршрути `/admin` і `/privacy` - у `public/_redirects`, noindex адмінки - у `public/_headers`
-(обидва файли розуміють і Cloudflare, і Netlify; `netlify.toml` лишається на випадок повернення на Netlify).
+Маршрути `/admin` і `/privacy`: Cloudflare - режим SPA у `wrangler.jsonc`, Netlify - `netlify.toml`; noindex адмінки - у `public/_headers`
+(`public/_redirects` не створювати: Cloudflare вважає ці правила циклом і не публікує сайт).
 
 ### 6.1. Сайт на Cloudflare (Workers, статичний сайт)
 
@@ -167,7 +167,7 @@ Update потрібен для листів клієнткам (підтверд
 
    | Поле | Значення |
    |---|---|
-   | Project name | `irynapodolets-fryzjer` (як `name` у `wrangler.jsonc`) |
+   | Project name | `iryna-podolets-fryzjer` (як `name` у `wrangler.jsonc`) |
    | Build command | `npm run build` |
    | Deploy command | `npx wrangler deploy` |
    | Preview command | як запропонує Cloudflare (`npx wrangler versions upload`) |
@@ -176,7 +176,7 @@ Update потрібен для листів клієнткам (підтверд
 4. **Advanced settings → Build variables** (саме build, бо Vite вбудовує їх під час збірки):
    `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (як у `.env.local`), `NODE_VERSION` = `22`.
    Якщо забули: проєкт → **Settings → Build → Variables and secrets**, потім новий деплой.
-5. **Deploy**. Адреса: `https://irynapodolets-fryzjer.<субдомен акаунта>.workers.dev`.
+5. **Deploy**. Адреса: `https://iryna-podolets-fryzjer.<субдомен акаунта>.workers.dev`.
    Далі кожен push у `main` публікується автоматично.
 6. Supabase → **Edge Functions → Secrets**: `SITE_URL` = ця адреса;
    **Authentication → URL Configuration → Site URL** - теж.
