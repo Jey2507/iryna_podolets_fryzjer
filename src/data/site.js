@@ -1,11 +1,11 @@
-import { stockPhoto } from '../utils/image.js'
+import { localPhoto } from '../utils/image.js'
 
 /**
  * Мовно-незалежні дані сайту. Усі тексти (ім'я, біографія, підписи) -
  * у словниках src/i18n/locales/*.js.
  *
  * Контакти й адреса - з візитки. ПЛЕЙСХОЛДЕРИ (замінити перед запуском):
- * фото, статистика, Facebook.
+ * статистика, Facebook.
  */
 
 /** Ім'я-бренд латиницею, як на флаєрах та в Instagram (українською в словнику: t.stylist.name). */
@@ -13,20 +13,24 @@ export const brand = 'Iryna Podolets'
 /** Підпис під логотипом, як на флаєрах. Мовно-незалежний. */
 export const brandTagline = 'Color Expert'
 
-/** Фото перукарки. alt-тексти - у словниках (hero.photoAlt, about.portraitAlt…). */
+/**
+ * Фото Ірини (public/photos/stylist). alt-тексти - у словниках (hero.photoAlt, about.portraitAlt…).
+ * og - прев'ю посилання в соцмережах/месенджерах (1200x630), його бере SEO-плагін.
+ */
 export const photos = {
-  hero: stockPhoto('1524504388940-b1c1722653e1', 1920),
-  portrait: stockPhoto('1580618672591-eb180b1a973f', 900),
-  about: stockPhoto('1522337360788-8b13dee7a37e', 700),
-  education: stockPhoto('1519699047748-de8e457a634e', 900),
+  hero: localPhoto('stylist/hero.jpg'),
+  portrait: localPhoto('stylist/portrait.jpg'),
+  about: localPhoto('stylist/about-blond.jpg'),
+  education: localPhoto('stylist/education.jpg'),
+  og: localPhoto('og-image.jpg'),
 }
 
 /** Цифри в секції About. Підписи - t.about.stats[id]. ПЛЕЙСХОЛДЕР: значення уточнити в клієнтки. */
 export const stats = [
-  { id: 'years', value: '10+' },
+  { id: 'years', value: '5+' },
   { id: 'clients', value: '1000+' },
-  { id: 'blonds', value: '500+' },
-  { id: 'students', value: '50+' },
+  { id: 'blonds', value: '700+' },
+  { id: 'courses', value: '15+' },
 ]
 
 /** Контакти. Графік роботи - у словниках (t.contacts.workingHours). */

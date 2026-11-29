@@ -116,7 +116,7 @@ Update потрібен для листів клієнткам (підтверд
 Якщо не прийшло: **Edge Functions → notify-booking → Logs**
 (`Unauthorized` - не збігається секрет у заголовку; `Telegram is not configured` - немає токена чи chat id).
 
-### 5.5. Листи клієнткам (потрібен домен)
+### 5.5. Листи клієнткам ✅ працює з 2026-11-29 (відправник wizyty@irynapodolets-fryzjer.pl)
 
 Листи йдуть через [Resend](https://resend.com) з адреси на домені сайту. З gmail-адреси
 чи без підтвердженого домену листи потрапляють у спам або не відправляються взагалі.
@@ -184,7 +184,7 @@ Update потрібен для листів клієнткам (підтверд
 
 ### 6.2. Домен
 
-Домен `.pl` купується в польського реєстратора (напр. **OVH**): Cloudflare `.pl` не продає.
+Домен **irynapodolets-fryzjer.pl** куплено в **OVH** 2026-11-29 (замовлення 264065162): Cloudflare `.pl` не продає.
 Власник домену (abonent) - JDG Ірини, акаунт реєстратора на email салону, автопродовження увімкнене,
 нічого не докуповувати (хостинг, пошта, SSL не потрібні).
 
@@ -192,14 +192,14 @@ Update потрібен для листів клієнткам (підтверд
 2. Панель OVH → домен → **DNS servers** → замінити стандартні сервери на два від Cloudflare.
    Активація від кількох хвилин до 24 годин, Cloudflare надішле лист, коли домен активний.
 3. Cloudflare → **Workers & Pages → проєкт → Settings → Domains & Routes → Add → Custom domain** →
-   `домен.pl`, потім ще раз `www.домен.pl`. DNS-записи і HTTPS Cloudflare створить сам.
-4. Проєкт → **Settings → Build → Variables and secrets**: `VITE_SITE_URL` = `https://домен.pl` → новий деплой
+   `irynapodolets-fryzjer.pl`, потім ще раз `www.irynapodolets-fryzjer.pl`. DNS-записи і HTTPS Cloudflare створить сам.
+4. Проєкт → **Settings → Build → Variables and secrets**: `VITE_SITE_URL` = `https://irynapodolets-fryzjer.pl` → новий деплой
    (або будь-який push) - з'являться canonical, og:url і sitemap.xml.
-5. Supabase: `SITE_URL` = `https://домен.pl`, **Site URL** в Authentication - теж.
+5. Supabase: `SITE_URL` = `https://irynapodolets-fryzjer.pl`, **Site URL** в Authentication - теж.
    (Не ставте `localhost`: Telegram не приймає такі посилання в кнопках.)
 6. Листи клієнткам: розділ 5.5 (Resend). DNS-записи Resend додаються в **Cloudflare → DNS**, не в OVH;
    для них вимкнути помаранчеву хмарку (**DNS only**).
-7. [Google Search Console](https://search.google.com/search-console): додати домен, надіслати `https://домен.pl/sitemap.xml`.
+7. [Google Search Console](https://search.google.com/search-console): додати домен, надіслати `https://irynapodolets-fryzjer.pl/sitemap.xml`.
    Окремо створити **Google Business Profile** (картка в Картах).
 
 ---

@@ -57,8 +57,8 @@ npm run test:db  # сценарії бази на PGlite (supabase/tests/db.test
 | 2 | Секції сайту, прайс, нова модель запису на фронтенді, стиль з візитки (темна тема, логотип), «Навчання» | готово |
 | 3 | Нова схема БД (інтервали, категорії послуг, time_off), RLS, тригер, RPC, seed-генератор, тести PGlite | готово |
 | 4 | Адмінка під нову схему: заявки (ручний запис, перенесення), розклад (графік, time_off), прайс з категоріями | готово |
-| 5 | Telegram + листи клієнтці (одна Edge Function), SETUP.md, SEO (OG, JSON-LD HairSalon, robots, sitemap) | готово; функція задеплоєна, Telegram працює; листи чекають домен (Resend) |
-| 6 | Запуск: хостинг Cloudflare (https://iryna-podolets-fryzjer.irynapodoletsfryzjer.workers.dev, Worker `iryna-podolets-fryzjer`, автодеплой з main; Netlify-проєкт видалено 2026-11-29, netlify.toml лишився як запасний варіант), домен .pl з OVH (DNS у Cloudflare), Resend, справжній контент | Cloudflare і Telegram працюють; домен, Resend і контент - ні |
+| 5 | Telegram + листи клієнтці (одна Edge Function), SETUP.md, SEO (OG, JSON-LD HairSalon, robots, sitemap) | готово і працює в продакшні (Telegram + листи через Resend) |
+| 6 | Запуск: хостинг Cloudflare (https://iryna-podolets-fryzjer.irynapodoletsfryzjer.workers.dev, Worker `iryna-podolets-fryzjer`, автодеплой з main; Netlify-проєкт видалено 2026-11-29, netlify.toml лишився як запасний варіант), домен .pl з OVH (DNS у Cloudflare), Resend, справжній контент | сайт на https://irynapodolets-fryzjer.pl, Telegram і листи (Resend, 2026-11-29) працюють; лишився справжній контент і Google |
 
 Supabase для цього сайту - **окремий акаунт на email салону** (`irynapodoletsfryzjer@gmail.com`),
 проєкт `vpxjyrfczdpztimaxgiq` (Frankfurt); нічого не брати з проєкту arrlei.
@@ -189,7 +189,8 @@ vercel.json          запасний варіант (Vercel), той самий
 - `scripts/vite-plugin-seo.js` (підключено у `vite.config.js`): теги додаються в `index.html` під час dev/build.
 - `VITE_SITE_URL` (домен без `/`): без нього немає canonical, og:url і sitemap.xml; robots.txt є завжди.
 - JSON-LD години беруться з `defaultSchedule` (`data/booking.js`), а не з бази: змінився графік - онови і там.
-- `og:image` поки стокове hero-фото (1200x630); замінити на справжнє фото Ірини.
+- `og:image`: `public/photos/og-image.jpg` (1200x630, портрет Ірини), `photos.og` у `data/site.js`;
+  абсолютна адреса, тому тег є лише з `VITE_SITE_URL`.
 
 Схема (`supabase/migrations/20261125000000_init.sql`):
 
@@ -271,6 +272,14 @@ admin/
 3. **Нова секція:** `src/sections/Name/` (`Name.jsx` + `Name.css`), додати в `App.jsx`, тексти в усі словники,
    для меню id у `navSectionIds` (`data/site.js`) + `t.nav.links`. Заголовок `<SectionHeading>`, поява `<Reveal>`.
 4. **Фото**: `<Photo photo={{ src, fallback }} alt={…} />`; `alt` обов'язковий.
+   - Вихідники (повна якість, на сайт не йдуть): `photos/stylist` (фотосесія Ірини), `photos/portfolio` (роботи),
+     `photos/education` (диплом і сертифікат), `photos/other`.
+   - Веб-версії: `public/photos/stylist/*` (Hero, About, Education), `public/photos/portfolio/*`, `public/photos/og-image.jpg`;
+     у коді `localPhoto('stylist/hero.jpg')` з `utils/image.js`. Саме `public/`, а не `src/assets`: `data/site.js`
+     читає SEO-плагін у Node (імпорт .jpg там не працює), а адреси портфоліо лежать у базі (`image_url = '/photos/portfolio/…'`).
+   - Нове фото: стиснути (довга сторона ~1280-1600px, JPEG ~80%) і покласти в `public/photos/…`;
+     роботи в портфоліо в продакшні Ірина додає через адмінку (Storage).
+   - Hero на десктопі (>900px) займає праву частину екрана (`.hero__media { left: 38% }` + маска), бо фото вертикальне.
 5. **Кнопки**: `<Button>` (`variant`: primary (золота, головна дія) | outline | light (кремова) | ghost | danger;
    `size`: sm | md | lg). Іконки: `<Icon name>`; нову додати в `ICONS` (`components/Icon/Icon.jsx`).
 6. **Доступність:** семантика, `aria-labelledby` на секціях, `aria-expanded`/`aria-pressed`, `:focus-visible`,
@@ -310,12 +319,12 @@ Instagram, перелік послуг і навчання, слогани, ст
 - **Години роботи**: `t.contacts.workingHours` у словниках і `defaultSchedule.workingHours` у `data/booking.js`.
 - **Facebook**: `socials` у `data/site.js` (email уже справжній: irynapodoletsfryzjer@gmail.com).
 - **Логотип**: `LogoMark` це спрощена копія; потрібен оригінальний векторний файл (у дизайнера/друкарні).
-- **Фото** майстрині (Hero, About, Education) і робіт (портфоліо): стокові з Unsplash.
-  На флаєрах є її фото, але для сайту потрібні оригінали у високій якості.
+- **Фото**: справжні з 2026-11-29 (див. правило 4 «Фото» вище). Лишилось: фото для категорії
+  портфоліо «Rekonstrukcja» (`care`, поки порожня й прихована) і, за бажанням, аватари у відгуках.
 - **Ціни й тривалість** послуг: `data/services.js` (перелік послуг уже з флаєрів).
 - **Відгуки**: `t.testimonials.items` (вигадані).
 - **Статистика** (`stats`), правила скасування у FAQ, біографія (складена з флаєрів, уточнити).
-- **Домен**: ще не куплено. Потрібен для `SITE_URL` (кнопки в Telegram і листах), домену в Resend
+- **Домен**: `irynapodolets-fryzjer.pl` (OVH, DNS у Cloudflare) підключено 2026-11-29: сайт, www, VITE_SITE_URL, SITE_URL, Resend (DKIM/SPF/DMARC). Використовується для `SITE_URL` (кнопки в Telegram і листах), домену в Resend
   (без нього листи не йдуть), `VITE_SITE_URL` (SEO).
 - **Google Business Profile**: ще не створено (потім посилання на відгуки Google і schema.org).
 - Дефолтні `<title>` та meta description: `index.html` (польською).

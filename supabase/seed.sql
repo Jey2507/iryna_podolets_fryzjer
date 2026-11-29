@@ -14,7 +14,7 @@ on conflict (id) do update set sort_order = excluded.sort_order, label = exclude
 
 insert into public.services
   (id, category, price, price_from, popular, duration_min, sort_order, title, description) values
-  ('blond-lightening', 'blond', 450, true, true, 240, 1, '{"pl":"Rozjaśnianie i blond","uk":"Освітлення та блонд","en":"Lightening & blonde"}'::jsonb, '{"pl":"Nowoczesne techniki rozjaśniania (np. balayage) z tonowaniem i dbałością o kondycję włosów.","uk":"Сучасні техніки освітлення (напр. балаяж) з тонуванням і турботою про стан волосся.","en":"Modern lightening techniques (e.g. balayage) with toning and care for your hair."}'::jsonb),
+  ('blond-lightening', 'blond', 450, true, true, 240, 1, '{"pl":"Rozjaśnianie i blond","uk":"Освітлення та блонд","en":"Lightening & blonde"}'::jsonb, '{"pl":"Nowoczesne techniki rozjaśniania: Total Blond, mikropasemka, Airtouch, łączenie różnych technik z tonowaniem i dbałością o kondycję włosów.","uk":"Сучасні техніки освітлення: Total Blond, мікромелірування, Airtouch, комбінування різних технік з тонуванням і турботою про стан волосся.","en":"Modern lightening techniques: Total Blond, micro highlights, Airtouch, combining different techniques with toning and care for your hair."}'::jsonb),
   ('brazilian-blond', 'blond', 500, true, false, 270, 2, '{"pl":"Brazilian Blond","uk":"Brazilian Blond","en":"Brazilian Blond"}'::jsonb, '{"pl":"Jasny, świetlisty blond z miękkim, naturalnym przejściem od nasady.","uk":"Світлий сяйливий блонд із м''яким природним переходом від коренів.","en":"Bright, luminous blonde with a soft, natural root transition."}'::jsonb),
   ('brown-shades', 'coloring', 250, true, false, 150, 3, '{"pl":"Brązowe i czekoladowe odcienie","uk":"Каштанові та шоколадні відтінки","en":"Brown & chocolate shades"}'::jsonb, '{"pl":"Głęboki, lśniący kolor dobrany do karnacji.","uk":"Глибокий блискучий колір, підібраний під тон шкіри.","en":"Deep, glossy colour matched to your skin tone."}'::jsonb),
   ('grey-coverage', 'coloring', 220, true, false, 120, 4, '{"pl":"Koloryzacja włosów siwych","uk":"Фарбування сивого волосся","en":"Grey coverage"}'::jsonb, '{"pl":"Trwałe i naturalne pokrycie siwych włosów.","uk":"Стійке й природне покриття сивини.","en":"Long-lasting, natural coverage of grey hair."}'::jsonb),
@@ -39,15 +39,21 @@ insert into public.portfolio_categories (id, sort_order, label) values
 on conflict (id) do update set sort_order = excluded.sort_order, label = excluded.label;
 
 insert into public.portfolio_items (id, category, shape, sort_order, image_url, title) values
-  ('a0000000-0000-4000-8000-000000000001', 'blond', 'tall', 1, 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80', '{"pl":"Chłodny blond","uk":"Холодний блонд","en":"Cool blonde"}'::jsonb),
-  ('a0000000-0000-4000-8000-000000000002', 'care', 'square', 2, 'https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?auto=format&fit=crop&w=900&q=80', '{"pl":"Blask po rekonstrukcji","uk":"Блиск після реконструкції","en":"Shine after reconstruction"}'::jsonb),
-  ('a0000000-0000-4000-8000-000000000003', 'coloring', 'tall', 3, 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=900&q=80', '{"pl":"Głęboka miedź","uk":"Глибока мідь","en":"Deep copper"}'::jsonb),
-  ('a0000000-0000-4000-8000-000000000004', 'styling', 'wide', 4, 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=1100&q=80', '{"pl":"Fale na wieczór","uk":"Вечірні хвилі","en":"Evening waves"}'::jsonb),
-  ('a0000000-0000-4000-8000-000000000005', 'care', 'square', 5, 'https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=900&q=80', '{"pl":"Miękkość i połysk","uk":"М''якість і блиск","en":"Softness and gloss"}'::jsonb),
-  ('a0000000-0000-4000-8000-000000000006', 'blond', 'wide', 6, 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1100&q=80', '{"pl":"Miękki balayage","uk":"М''який балаяж","en":"Soft balayage"}'::jsonb),
-  ('a0000000-0000-4000-8000-000000000007', 'coloring', 'tall', 7, 'https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?auto=format&fit=crop&w=900&q=80', '{"pl":"Pastelowy lila","uk":"Пастельний бузковий","en":"Pastel lilac"}'::jsonb),
-  ('a0000000-0000-4000-8000-000000000008', 'styling', 'tall', 8, 'https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=900&q=80', '{"pl":"Naturalne loki","uk":"Природні локони","en":"Natural curls"}'::jsonb),
-  ('a0000000-0000-4000-8000-000000000009', 'care', 'square', 9, 'https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=900&q=80', '{"pl":"Zdrowe końce","uk":"Здорові кінчики","en":"Healthy ends"}'::jsonb)
+  ('a0000000-0000-4000-8000-000000000001', 'blond', 'tall', 1, '/photos/portfolio/blond-straight-long.jpg', '{"pl":"Długi, gładki blond","uk":"Довгий гладкий блонд","en":"Long sleek blonde"}'::jsonb),
+  ('a0000000-0000-4000-8000-000000000002', 'coloring', 'tall', 2, '/photos/portfolio/ginger-waves.jpg', '{"pl":"Miedziany rudy","uk":"Мідний рудий","en":"Copper red"}'::jsonb),
+  ('a0000000-0000-4000-8000-000000000003', 'styling', 'square', 3, '/photos/portfolio/half-up-wedding.jpg', '{"pl":"Upięcie ślubne","uk":"Весільна зачіска","en":"Bridal half-up"}'::jsonb),
+  ('a0000000-0000-4000-8000-000000000004', 'blond', 'tall', 4, '/photos/portfolio/ash-blond-bob.jpg', '{"pl":"Popielaty blond na bobie","uk":"Попелястий блонд на каре","en":"Ash blonde bob"}'::jsonb),
+  ('a0000000-0000-4000-8000-000000000005', 'coloring', 'tall', 5, '/photos/portfolio/copper-curls.jpg', '{"pl":"Ciemne loki z miedzianymi refleksami","uk":"Темні локони з мідними пасмами","en":"Dark curls with copper highlights"}'::jsonb),
+  ('a0000000-0000-4000-8000-000000000006', 'styling', 'square', 6, '/photos/portfolio/messy-updo.jpg', '{"pl":"Luźny kok","uk":"Легкий пучок","en":"Soft messy updo"}'::jsonb),
+  ('a0000000-0000-4000-8000-000000000007', 'blond', 'square', 7, '/photos/portfolio/beige-blond.jpg', '{"pl":"Beżowy blond","uk":"Бежевий блонд","en":"Beige blonde"}'::jsonb),
+  ('a0000000-0000-4000-8000-000000000008', 'coloring', 'square', 8, '/photos/portfolio/red-bob.jpg', '{"pl":"Intensywna czerwień","uk":"Насичений червоний","en":"Vivid red bob"}'::jsonb),
+  ('a0000000-0000-4000-8000-000000000009', 'styling', 'tall', 9, '/photos/portfolio/blond-ponytail.jpg', '{"pl":"Kucyk z falami","uk":"Хвіст із хвилями","en":"Wavy ponytail"}'::jsonb),
+  ('a0000000-0000-4000-8000-000000000010', 'blond', 'tall', 10, '/photos/portfolio/blond-waves.jpg', '{"pl":"Złoty blond w falach","uk":"Золотий блонд у хвилях","en":"Golden blonde waves"}'::jsonb),
+  ('a0000000-0000-4000-8000-000000000011', 'coloring', 'tall', 11, '/photos/portfolio/balayage-curls.jpg', '{"pl":"Balayage i loki","uk":"Балаяж і локони","en":"Balayage with curls"}'::jsonb),
+  ('a0000000-0000-4000-8000-000000000012', 'styling', 'tall', 12, '/photos/portfolio/brunette-waves.jpg', '{"pl":"Hollywoodzkie fale","uk":"Голлівудські хвилі","en":"Hollywood waves"}'::jsonb),
+  ('a0000000-0000-4000-8000-000000000013', 'coloring', 'square', 13, '/photos/portfolio/blue-tips.jpg', '{"pl":"Niebieskie końce","uk":"Сині кінчики","en":"Blue tips"}'::jsonb),
+  ('a0000000-0000-4000-8000-000000000014', 'styling', 'tall', 14, '/photos/portfolio/curls-back.jpg', '{"pl":"Naturalne loki","uk":"Природні локони","en":"Natural curls"}'::jsonb),
+  ('a0000000-0000-4000-8000-000000000015', 'styling', 'square', 15, '/photos/portfolio/evening-waves-makeup.jpg', '{"pl":"Fale na wieczór","uk":"Вечірні хвилі","en":"Evening waves"}'::jsonb)
 on conflict (id) do update set
   category = excluded.category, shape = excluded.shape, sort_order = excluded.sort_order,
   image_url = excluded.image_url, title = excluded.title;

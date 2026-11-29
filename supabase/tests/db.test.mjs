@@ -43,8 +43,25 @@ await db.exec(`insert into auth.users values ('${ADMIN}'); insert into public.ad
 
 const count = async (t) => (await db.query(`select count(*)::int n from ${t}`)).rows[0].n
 ok('seed idempotent: services', (await count('public.services')) === 12)
-ok('seed idempotent: portfolio', (await count('public.portfolio_items')) === 9)
+ok('seed idempotent: portfolio', (await count('public.portfolio_items')) === 15)
 ok('seed idempotent: testimonials', (await count('public.testimonials')) === 4)
+
+// Міграція real_portfolio на «старій» базі (як у продакшні): стокові роботи зникають,
+// справжні з'являються, робота з адмінки (Storage) лишається; повторний запуск нічого не ламає.
+{
+  const realPortfolio = readFileSync(supabaseDir + 'migrations/20261129000000_real_portfolio.sql', 'utf8')
+  await db.exec(`
+    insert into public.portfolio_items (id, category, shape, sort_order, image_path, image_url, title) values
+      ('a0000000-0000-4000-8000-000000000020', 'blond', 'tall', 20, null, 'https://images.unsplash.com/photo-1?w=900', '{}'),
+      ('a0000000-0000-4000-8000-000000000021', 'blond', 'tall', 21, 'admin/x.jpg', null, '{}');
+  `)
+  await db.exec(realPortfolio)
+  await db.exec(realPortfolio)
+  const stock = await count(`public.portfolio_items where image_url like 'https://images.unsplash.com/%'`)
+  ok('real_portfolio: стокових фото немає', stock === 0)
+  ok('real_portfolio: 15 робіт + робота з адмінки', (await count('public.portfolio_items')) === 16)
+  await db.exec(`delete from public.portfolio_items where sort_order = 21`)
+}
 
 const asAnon = async (sql, params) => {
   await db.exec(`set role anon; select set_config('request.jwt.claim.sub', '', false);`)

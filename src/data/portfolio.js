@@ -1,4 +1,4 @@
-import { stockPhoto } from '../utils/image'
+import { localPhoto } from '../utils/image'
 
 /**
  * Категорії портфоліо для статичного фолбеку (без Supabase). Назви - t.portfolio.categories[id].
@@ -8,18 +8,26 @@ import { stockPhoto } from '../utils/image'
 export const portfolioCategoryIds = ['blond', 'coloring', 'care', 'styling']
 
 /**
- * Роботи в портфоліо. Назви (вони ж alt) - t.portfolio.items[id].
- * `shape` впливає на висоту плитки в сітці: 'tall' | 'square' | 'wide'.
- * ПЛЕЙСХОЛДЕР: стокові фото, замінити на роботи клієнтки (через адмінку).
+ * Роботи в портфоліо (справжні фото Ірини, public/photos/portfolio). Назви (вони ж alt) - t.portfolio.items[id].
+ * `shape` впливає на висоту плитки в сітці: 'tall' | 'square' | 'wide'. Усі фото вертикальні (3:4),
+ * тому 'wide' не використовуємо: він сильно обрізав би кадр.
+ * Категорія 'care' поки без фото, тому на сайті не показується.
+ * У продакшні ці рядки в базі (міграція 20261129000000_real_portfolio.sql), далі - через адмінку.
  */
 export const portfolioItems = [
-  { id: 1, category: 'blond', shape: 'tall', photo: stockPhoto('1522337360788-8b13dee7a37e', 900) },
-  { id: 2, category: 'care', shape: 'square', photo: stockPhoto('1634449571010-02389ed0f9b0', 900) },
-  { id: 3, category: 'coloring', shape: 'tall', photo: stockPhoto('1529626455594-4ff0802cfb7e', 900) },
-  { id: 4, category: 'styling', shape: 'wide', photo: stockPhoto('1494790108377-be9c29b29330', 1100) },
-  { id: 5, category: 'care', shape: 'square', photo: stockPhoto('1595476108010-b4d1f102b1b1', 900) },
-  { id: 6, category: 'blond', shape: 'wide', photo: stockPhoto('1524504388940-b1c1722653e1', 1100) },
-  { id: 7, category: 'coloring', shape: 'tall', photo: stockPhoto('1492106087820-71f1a00d2b11', 900) },
-  { id: 8, category: 'styling', shape: 'tall', photo: stockPhoto('1519699047748-de8e457a634e', 900) },
-  { id: 9, category: 'care', shape: 'square', photo: stockPhoto('1562322140-8baeececf3df', 900) },
+  { id: 1, category: 'blond', shape: 'tall', photo: localPhoto('portfolio/blond-straight-long.jpg') },
+  { id: 2, category: 'coloring', shape: 'tall', photo: localPhoto('portfolio/ginger-waves.jpg') },
+  { id: 3, category: 'styling', shape: 'square', photo: localPhoto('portfolio/half-up-wedding.jpg') },
+  { id: 4, category: 'blond', shape: 'tall', photo: localPhoto('portfolio/ash-blond-bob.jpg') },
+  { id: 5, category: 'coloring', shape: 'tall', photo: localPhoto('portfolio/copper-curls.jpg') },
+  { id: 6, category: 'styling', shape: 'square', photo: localPhoto('portfolio/messy-updo.jpg') },
+  { id: 7, category: 'blond', shape: 'square', photo: localPhoto('portfolio/beige-blond.jpg') },
+  { id: 8, category: 'coloring', shape: 'square', photo: localPhoto('portfolio/red-bob.jpg') },
+  { id: 9, category: 'styling', shape: 'tall', photo: localPhoto('portfolio/blond-ponytail.jpg') },
+  { id: 10, category: 'blond', shape: 'tall', photo: localPhoto('portfolio/blond-waves.jpg') },
+  { id: 11, category: 'coloring', shape: 'tall', photo: localPhoto('portfolio/balayage-curls.jpg') },
+  { id: 12, category: 'styling', shape: 'tall', photo: localPhoto('portfolio/brunette-waves.jpg') },
+  { id: 13, category: 'coloring', shape: 'square', photo: localPhoto('portfolio/blue-tips.jpg') },
+  { id: 14, category: 'styling', shape: 'tall', photo: localPhoto('portfolio/curls-back.jpg') },
+  { id: 15, category: 'styling', shape: 'square', photo: localPhoto('portfolio/evening-waves-makeup.jpg') },
 ]

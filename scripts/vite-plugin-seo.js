@@ -20,8 +20,11 @@ import pl from '../src/i18n/locales/pl.js'
 const WEEKDAYS = [null, 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 const PAGES = ['/', '/privacy']
 
-/** Прев'ю 1200x630 - стандартний розмір для Facebook, Telegram, WhatsApp. */
-const ogImage = photos.hero.src.replace(/w=\d+/, 'w=1200&h=630')
+/**
+ * Прев'ю 1200x630 - стандартний розмір для Facebook, Telegram, WhatsApp.
+ * Фото лежить у public/, а og:image має бути абсолютною адресою, тому без VITE_SITE_URL тегу немає.
+ */
+const ogImage = (siteUrl) => siteUrl + photos.og.src
 
 const escapeAttr = (value) =>
   String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;')
@@ -44,7 +47,7 @@ function buildJsonLd(siteUrl) {
     legalName: business.name,
     taxID: business.nip.replaceAll('-', ''),
     description: pl.meta.description,
-    image: ogImage,
+    ...(siteUrl ? { image: ogImage(siteUrl) } : {}),
     telephone: contacts.phoneHref.replace('tel:', ''),
     address: {
       '@type': 'PostalAddress',
@@ -79,9 +82,13 @@ function buildTags(siteUrl) {
     meta('property', 'og:site_name', brand),
     meta('property', 'og:title', pl.meta.title),
     meta('property', 'og:description', pl.meta.description),
-    meta('property', 'og:image', ogImage),
-    meta('property', 'og:image:width', '1200'),
-    meta('property', 'og:image:height', '630'),
+    ...(siteUrl
+      ? [
+          meta('property', 'og:image', ogImage(siteUrl)),
+          meta('property', 'og:image:width', '1200'),
+          meta('property', 'og:image:height', '630'),
+        ]
+      : []),
     meta('property', 'og:locale', 'pl_PL'),
     meta('property', 'og:locale:alternate', 'uk_UA'),
     meta('property', 'og:locale:alternate', 'en_GB'),

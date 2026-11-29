@@ -41,7 +41,7 @@ const pl = {
     ctaBook: 'Umów wizytę',
     ctaPortfolio: 'Zobacz metamorfozy',
     scrollLabel: 'Przewiń do sekcji „O mnie”',
-    photoAlt: 'Kobieta z pięknymi, jasnymi włosami',
+    photoAlt: 'Iryna Podolets, fryzjerka i kolorystka z Rzeszowa',
   },
 
   about: {
@@ -50,16 +50,16 @@ const pl = {
     bio: [
       'Jestem fryzjerem kolorystą i szkoleniowcem z Rzeszowa. Specjalizuję się w blondach: każdy tworzę indywidualnie, nowoczesnymi technikami rozjaśniania i z dbałością o kondycję włosów.',
       'Pracuję też z brązami i czekoladą, koloryzacją siwych włosów, korektą koloru i przejściem z ciemnego koloru. Kolor dobieram indywidualnie, bo piękno koloru tkwi w każdym detalu.',
-      'Używam profesjonalnych produktów premium, a pielęgnację dobieram do Twoich włosów. Prowadzę również szkolenia fryzjerskie: od nauki robienia loków po kursy dla stylistów.',
+      'Używam profesjonalnych produktów premium, a pielęgnację dobieram do Twoich włosów. Prowadzę również szkolenia fryzjerskie: lekcje fryzur i strzyżenia.',
     ],
     badge: ['Blond', 'is a lifestyle'],
     portraitAlt: 'Portret Iryny Podolets',
-    workAlt: 'Iryna podczas koloryzacji włosów',
+    workAlt: 'Złoty blond w falach, praca Iryny',
     stats: {
       years: 'lat doświadczenia',
       clients: 'zadowolonych klientek',
       blonds: 'stworzonych blondów',
-      students: 'kursantek',
+      courses: 'ukończonych szkoleń',
     },
   },
 
@@ -76,15 +76,21 @@ const pl = {
       styling: 'Loki i upięcia',
     },
     items: {
-      1: 'Chłodny blond',
-      2: 'Blask po rekonstrukcji',
-      3: 'Głęboka miedź',
-      4: 'Fale na wieczór',
-      5: 'Miękkość i połysk',
-      6: 'Miękki balayage',
-      7: 'Pastelowy lila',
-      8: 'Naturalne loki',
-      9: 'Zdrowe końce',
+      1: 'Długi, gładki blond',
+      2: 'Miedziany rudy',
+      3: 'Upięcie ślubne',
+      4: 'Popielaty blond na bobie',
+      5: 'Ciemne loki z miedzianymi refleksami',
+      6: 'Luźny kok',
+      7: 'Beżowy blond',
+      8: 'Intensywna czerwień',
+      9: 'Kucyk z falami',
+      10: 'Złoty blond w falach',
+      11: 'Balayage i loki',
+      12: 'Hollywoodzkie fale',
+      13: 'Niebieskie końce',
+      14: 'Naturalne loki',
+      15: 'Fale na wieczór',
     },
     open: (title) => `Otwórz zdjęcie „${title}”`,
     lightbox: {
@@ -116,7 +122,7 @@ const pl = {
     items: {
       'blond-lightening': {
         title: 'Rozjaśnianie i blond',
-        description: 'Nowoczesne techniki rozjaśniania (np. balayage) z tonowaniem i dbałością o kondycję włosów.',
+        description: 'Nowoczesne techniki rozjaśniania: Total Blond, mikropasemka, Airtouch, łączenie różnych technik z tonowaniem i dbałością o kondycję włosów.',
       },
       'brazilian-blond': {
         title: 'Brazilian Blond',
@@ -290,7 +296,7 @@ const pl = {
     slogan: 'Ucz się. Ćwicz. Twórz piękno własnymi rękami!',
     cta: 'Zapytaj o szkolenie',
     ctaInstagram: 'Napisz na Instagramie',
-    photoAlt: 'Stylizacja włosów podczas szkolenia',
+    photoAlt: 'Iryna Podolets, Hair Education',
   },
 
   faq: {

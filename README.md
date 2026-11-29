@@ -4,7 +4,7 @@
 на візит і адмінка для власниці (`/admin`). Мови сайту: польська (за замовчуванням), українська, англійська.
 Адмінка лише українською.
 
-- Сайт: https://iryna-podolets-fryzjer.irynapodoletsfryzjer.workers.dev (Cloudflare; тимчасова адреса до купівлі домену `.pl`)
+- Сайт: https://irynapodolets-fryzjer.pl (Cloudflare Workers; технічна адреса https://iryna-podolets-fryzjer.irynapodoletsfryzjer.workers.dev)
 - Стек: React 19 + Vite 8 (чистий JS), Supabase (Postgres, Auth, Storage, Edge Function), звичайний CSS
 
 ## Де що живе

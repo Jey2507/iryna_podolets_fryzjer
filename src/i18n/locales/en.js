@@ -41,7 +41,7 @@ const en = {
     ctaBook: 'Book a visit',
     ctaPortfolio: 'See transformations',
     scrollLabel: 'Scroll to the “About” section',
-    photoAlt: 'Woman with beautiful light hair',
+    photoAlt: 'Iryna Podolets, hair colourist in Rzeszów',
   },
 
   about: {
@@ -50,16 +50,16 @@ const en = {
     bio: [
       'I am a hair colourist and educator based in Rzeszów. I specialise in blonde: each one is created individually, with modern lightening techniques and care for the condition of your hair.',
       'I also work with brown and chocolate shades, grey coverage, colour correction and going lighter from dark colour. Every colour is chosen individually, because the beauty of colour lies in every detail.',
-      'I use premium professional products and choose the care routine for your hair. I also teach: from curl lessons for yourself to courses for working stylists.',
+      'I use premium professional products and choose the care routine for your hair. I also teach: hairstyling and haircutting lessons.',
     ],
     badge: ['Blond', 'is a lifestyle'],
     portraitAlt: 'Portrait of Iryna Podolets',
-    workAlt: 'Iryna colouring a client\'s hair',
+    workAlt: 'Golden blonde waves, Iryna\'s work',
     stats: {
       years: 'years of experience',
       clients: 'happy clients',
       blonds: 'blondes created',
-      students: 'students',
+      courses: 'training courses completed',
     },
   },
 
@@ -76,15 +76,21 @@ const en = {
       styling: 'Curls & updos',
     },
     items: {
-      1: 'Cool blonde',
-      2: 'Shine after reconstruction',
-      3: 'Deep copper',
-      4: 'Evening waves',
-      5: 'Softness and gloss',
-      6: 'Soft balayage',
-      7: 'Pastel lilac',
-      8: 'Natural curls',
-      9: 'Healthy ends',
+      1: 'Long sleek blonde',
+      2: 'Copper red',
+      3: 'Bridal half-up',
+      4: 'Ash blonde bob',
+      5: 'Dark curls with copper highlights',
+      6: 'Soft messy updo',
+      7: 'Beige blonde',
+      8: 'Vivid red bob',
+      9: 'Wavy ponytail',
+      10: 'Golden blonde waves',
+      11: 'Balayage with curls',
+      12: 'Hollywood waves',
+      13: 'Blue tips',
+      14: 'Natural curls',
+      15: 'Evening waves',
     },
     open: (title) => `Open photo “${title}”`,
     lightbox: {
@@ -116,7 +122,7 @@ const en = {
     items: {
       'blond-lightening': {
         title: 'Lightening & blonde',
-        description: 'Modern lightening techniques (e.g. balayage) with toning and care for your hair.',
+        description: 'Modern lightening techniques: Total Blond, micro highlights, Airtouch, combining different techniques with toning and care for your hair.',
       },
       'brazilian-blond': {
         title: 'Brazilian Blond',
@@ -290,7 +296,7 @@ const en = {
     slogan: 'Learn. Practise. Create beauty with your own hands!',
     cta: 'Ask about courses',
     ctaInstagram: 'Message on Instagram',
-    photoAlt: 'Hair styling during a course',
+    photoAlt: 'Iryna Podolets, Hair Education',
   },
 
   faq: {
