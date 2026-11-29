@@ -148,35 +148,39 @@ Update потрібен для листів клієнткам (підтверд
 
 ---
 
-## 6. Публікація (Cloudflare Pages + домен)
+## 6. Публікація (Cloudflare + домен)
 
-Хостинг - **Cloudflare Pages**: безкоштовно, комерційні сайти дозволені, без рекламних плашок
+Хостинг - **Cloudflare** (Workers зі статичними файлами): безкоштовно, комерційні сайти дозволені, без рекламних плашок
 (безкоштовний Netlify показує «Powered by Netlify», безкоштовний Vercel забороняє комерційні сайти).
 Маршрути `/admin` і `/privacy` - у `public/_redirects`, noindex адмінки - у `public/_headers`
 (обидва файли розуміють і Cloudflare, і Netlify; `netlify.toml` лишається на випадок повернення на Netlify).
 
-### 6.1. Сайт на Cloudflare Pages
+### 6.1. Сайт на Cloudflare (Workers, статичний сайт)
+
+Налаштування публікації - у `wrangler.jsonc` (папка `dist`, режим односторінкового застосунку).
+`name` у ньому має збігатися з назвою проєкту в панелі.
 
 1. [dash.cloudflare.com](https://dash.cloudflare.com) → реєстрація на email салону, план **Free**.
-2. **Workers & Pages → Create → Pages → Import an existing Git repository** (Connect to Git) → GitHub →
-   дозволити доступ лише до репозиторію `iryna_podolets_fryzjer` → обрати його → **Begin setup**.
+2. **Workers & Pages → Create → Import a repository** (Continue with GitHub) → доступ лише до
+   `iryna_podolets_fryzjer` → обрати його.
 3. Налаштування:
 
    | Поле | Значення |
    |---|---|
-   | Project name | `irynapodolets-fryzjer` (адреса `https://irynapodolets-fryzjer.pages.dev`) |
-   | Production branch | `main` |
-   | Framework preset | **React (Vite)** або None |
+   | Project name | `irynapodolets-fryzjer` (як `name` у `wrangler.jsonc`) |
    | Build command | `npm run build` |
-   | Build output directory | `dist` |
+   | Deploy command | `npx wrangler deploy` |
+   | Preview command | як запропонує Cloudflare (`npx wrangler versions upload`) |
+   | Production branch | `main` |
 
-4. **Environment variables** (Production):
+4. **Advanced settings → Build variables** (саме build, бо Vite вбудовує їх під час збірки):
    `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (як у `.env.local`), `NODE_VERSION` = `22`.
-5. **Save and Deploy**. Далі кожен push у `main` публікується автоматично.
-6. Supabase → **Edge Functions → Secrets**: `SITE_URL` = `https://<проєкт>.pages.dev`;
-   **Authentication → URL Configuration → Site URL** = та сама адреса.
-7. Перевірити сайт, `/admin`, тестовий запис (Telegram з кнопкою). Потім видалити проєкт на Netlify,
-   щоб не було двох копій сайту.
+   Якщо забули: проєкт → **Settings → Build → Variables and secrets**, потім новий деплой.
+5. **Deploy**. Адреса: `https://irynapodolets-fryzjer.<субдомен акаунта>.workers.dev`.
+   Далі кожен push у `main` публікується автоматично.
+6. Supabase → **Edge Functions → Secrets**: `SITE_URL` = ця адреса;
+   **Authentication → URL Configuration → Site URL** - теж.
+7. Перевірити сайт, `/admin`, тестовий запис (Telegram з кнопкою). Потім видалити проєкт на Netlify.
 
 ### 6.2. Домен
 
@@ -187,9 +191,9 @@ Update потрібен для листів клієнткам (підтверд
 1. Cloudflare → **Add a domain** (Onboard a domain) → домен → план **Free** → Cloudflare покаже два **nameservers**.
 2. Панель OVH → домен → **DNS servers** → замінити стандартні сервери на два від Cloudflare.
    Активація від кількох хвилин до 24 годин, Cloudflare надішле лист, коли домен активний.
-3. Cloudflare → **Workers & Pages → проєкт → Custom domains → Set up a custom domain** →
+3. Cloudflare → **Workers & Pages → проєкт → Settings → Domains & Routes → Add → Custom domain** →
    `домен.pl`, потім ще раз `www.домен.pl`. DNS-записи і HTTPS Cloudflare створить сам.
-4. Pages → **Settings → Environment variables**: `VITE_SITE_URL` = `https://домен.pl` → **Retry deployment**
+4. Проєкт → **Settings → Build → Variables and secrets**: `VITE_SITE_URL` = `https://домен.pl` → новий деплой
    (або будь-який push) - з'являться canonical, og:url і sitemap.xml.
 5. Supabase: `SITE_URL` = `https://домен.pl`, **Site URL** в Authentication - теж.
    (Не ставте `localhost`: Telegram не приймає такі посилання в кнопках.)
