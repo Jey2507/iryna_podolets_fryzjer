@@ -3,9 +3,12 @@ import { errorMessage } from '../../adminConfig'
 import { fetchBookingsInRange } from '../../api/bookingsApi'
 import {
   addTimeOff,
+  fetchDayHours,
   fetchScheduleSettings,
   fetchTimeOff,
+  removeDayHours,
   removeTimeOff,
+  saveDayHours,
   saveScheduleSettings,
 } from '../../api/scheduleApi'
 import useAdminQuery from '../../hooks/useAdminQuery'
@@ -16,7 +19,7 @@ import { monthRange, toISODate } from './calendarUtils'
 import { describeDay } from './scheduleUtils'
 import './SchedulePage.css'
 
-const EMPTY_MONTH = { timeOff: [], bookings: [] }
+const EMPTY_MONTH = { dayHours: {}, timeOff: [], bookings: [] }
 
 export default function SchedulePage() {
   const settings = useAdminQuery(fetchScheduleSettings)
@@ -34,9 +37,11 @@ export default function SchedulePage() {
   const to = selectedDay > monthTo ? selectedDay : monthTo
   const fetchMonth = useCallback(
     () =>
-      Promise.all([fetchTimeOff(from, to), fetchBookingsInRange(from, to)]).then(
-        ([timeOff, bookings]) => ({ timeOff, bookings }),
-      ),
+      Promise.all([
+        fetchDayHours(from, to),
+        fetchTimeOff(from, to),
+        fetchBookingsInRange(from, to),
+      ]).then(([dayHours, timeOff, bookings]) => ({ dayHours, timeOff, bookings })),
     [from, to],
   )
   const monthData = useAdminQuery(fetchMonth)
@@ -50,6 +55,7 @@ export default function SchedulePage() {
     return {
       isClosed: info.isClosed,
       hasBlockedSlots: info.partialOff.length > 0,
+      hasCustomHours: Boolean(info.customHours),
       confirmed: info.bookings.filter((b) => b.status !== 'new').length,
       pending: info.bookings.filter((b) => b.status === 'new').length,
     }
@@ -81,7 +87,7 @@ export default function SchedulePage() {
         <div>
           <h1 className="a-title">Розклад</h1>
           <p className="a-subtitle">
-            Робочі години, вихідні, відпустки й закриті години. Закритий час і візити на сайті
+            Робочі години, свій графік окремих днів, вихідні, відпустки й закриті години. Закритий час і візити на сайті
             обрати не можна: форма запису показує лише вільні години з урахуванням тривалості послуги.
           </p>
         </div>
@@ -116,6 +122,8 @@ export default function SchedulePage() {
                 isBusy={isBusy || monthData.isLoading}
                 onAddTimeOff={(entry) => runAction(() => addTimeOff(entry))}
                 onRemoveTimeOff={(id) => runAction(() => removeTimeOff(id))}
+                onSaveDayHours={(start, end) => runAction(() => saveDayHours(selectedDay, start, end))}
+                onResetDayHours={() => runAction(() => removeDayHours(selectedDay))}
               />
             </div>
           </div>

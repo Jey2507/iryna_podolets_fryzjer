@@ -3,7 +3,7 @@ import { WEEKDAYS } from '../../adminConfig'
 import { buildMonthCells, toISODate } from './calendarUtils'
 
 /**
- * Календар місяця. getDayInfo(day) -> { isClosed, hasBlockedSlots, confirmed, pending }.
+ * Календар місяця. getDayInfo(day) -> { isClosed, hasBlockedSlots, hasCustomHours, confirmed, pending }.
  */
 export default function MonthCalendar({ month, onMonthChange, selectedDay, onSelectDay, getDayInfo }) {
   const today = toISODate(new Date())
@@ -40,6 +40,7 @@ export default function MonthCalendar({ month, onMonthChange, selectedDay, onSel
             'calendar__day',
             info.isClosed && 'calendar__day--closed',
             info.hasBlockedSlots && 'calendar__day--partial',
+            info.hasCustomHours && !info.isClosed && 'calendar__day--custom',
             day === today && 'calendar__day--today',
             day === selectedDay && 'calendar__day--selected',
             day < today && 'calendar__day--past',
@@ -81,6 +82,9 @@ export default function MonthCalendar({ month, onMonthChange, selectedDay, onSel
         </li>
         <li>
           <span className="calendar__swatch calendar__swatch--partial" /> закриті години
+        </li>
+        <li>
+          <span className="calendar__swatch calendar__swatch--custom" /> свій графік дня
         </li>
       </ul>
     </div>

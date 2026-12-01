@@ -70,23 +70,26 @@ ${rows(serviceCategories.map((c, i) => [str(c.id), i + 1, json(c.label)]))}
 on conflict (id) do update set sort_order = excluded.sort_order, label = excluded.label;
 
 insert into public.services
-  (id, category, price, price_from, popular, duration_min, sort_order, title, description) values
+  (id, category, price, price_max, price_from, popular, duration_min, duration_max, sort_order, title, description) values
 ${rows(
   services.map((s, i) => [
     str(s.id),
     str(s.category),
     s.price,
+    s.priceMax ?? 'null',
     Boolean(s.priceFrom),
     Boolean(s.popular),
     s.durationMin,
+    s.durationMax ?? 'null',
     i + 1,
     json(s.title),
     json(s.description),
   ]),
 )}
 on conflict (id) do update set
-  category = excluded.category, price = excluded.price, price_from = excluded.price_from,
-  popular = excluded.popular, duration_min = excluded.duration_min, sort_order = excluded.sort_order,
+  category = excluded.category, price = excluded.price, price_max = excluded.price_max,
+  price_from = excluded.price_from, popular = excluded.popular, duration_min = excluded.duration_min,
+  duration_max = excluded.duration_max, sort_order = excluded.sort_order,
   title = excluded.title, description = excluded.description;
 
 insert into public.portfolio_categories (id, sort_order, label) values

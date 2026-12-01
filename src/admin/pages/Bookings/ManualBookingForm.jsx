@@ -31,7 +31,7 @@ export default function ManualBookingForm({ services, onCreate, onCancel }) {
     setValues((current) => ({
       ...current,
       service_id: serviceId,
-      duration_min: service ? String(service.duration_min) : current.duration_min,
+      duration_min: service ? String(service.duration_max ?? service.duration_min) : current.duration_min,
     }))
   }
 
@@ -101,6 +101,7 @@ export default function ManualBookingForm({ services, onCreate, onCancel }) {
             {services.map((service) => (
               <option key={service.id} value={service.id}>
                 {adminText(service.title, service.id)} · {formatMinutes(service.duration_min)}
+                {service.duration_max && ` - ${formatMinutes(service.duration_max)}`}
               </option>
             ))}
           </select>

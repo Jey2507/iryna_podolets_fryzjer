@@ -14,6 +14,27 @@ export function formatDuration(minutes, t) {
   return t.services.duration(Math.floor(minutes / 60), minutes % 60)
 }
 
+/** 450, 600, 'pl' -> "450-600 zł"; без верхньої межі - звичайна ціна. */
+export function formatPriceRange(min, max, lang) {
+  if (!max || max <= min) return formatPrice(min, lang)
+  const number = new Intl.NumberFormat(getIntlLocale(lang))
+  return `${number.format(min)}-${number.format(max)} zł`
+}
+
+/**
+ * Діапазон тривалості: 180, 240 -> "3-4 godz."; 30, 45 -> "30-45 min";
+ * змішані -> "1 godz. 30 min - 2 godz.". Без верхньої межі - звичайна тривалість.
+ */
+export function formatDurationRange(min, max, t) {
+  if (!max || max <= min) return formatDuration(min, t)
+  if (min % 60 === 0 && max % 60 === 0) return t.services.duration(`${min / 60}-${max / 60}`, 0)
+  if (max < 60) return t.services.duration(0, `${min}-${max}`)
+  return `${formatDuration(min, t)} - ${formatDuration(max, t)}`
+}
+
+/** Скільки запис займає в розкладі: верхня межа діапазону (як prepare_booking у базі). */
+export const bookingDuration = (service) => service?.durationMax || service?.durationMin
+
 /** "2026-11-14", 'uk' -> "14 листопада 2026 р." */
 export function formatDate(isoDate, lang) {
   if (!isoDate) return ''

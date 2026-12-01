@@ -24,8 +24,10 @@ export const mapService = (row) => ({
   category: row.category,
   price: row.price,
   priceFrom: row.price_from,
+  priceMax: row.price_max,
   popular: row.popular,
   durationMin: row.duration_min,
+  durationMax: row.duration_max,
   title: row.title,
   description: row.description,
 })
@@ -60,6 +62,12 @@ export const mapSchedule = (row) => ({
   slotStepMin: row.slot_step_min,
   bookingWindowDays: row.booking_window_days,
 })
+
+/** Рядки day_hours ({ day, start_time, end_time }) -> { "YYYY-MM-DD": { start: "HH:MM", end: "HH:MM" } } */
+export const mapDayHours = (rows) =>
+  Object.fromEntries(
+    rows.map((row) => [row.day, { start: row.start_time.slice(0, 5), end: row.end_time.slice(0, 5) }]),
+  )
 
 /**
  * Рядки get_unavailable_intervals ({ day, start_time, end_time }, null-час = увесь день)

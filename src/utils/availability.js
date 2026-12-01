@@ -1,7 +1,8 @@
 /**
  * Розрахунок вільного часу для запису (модель «інтервали»).
  *
- * - schedule: { workingHours: { [isoWeekday]: { start, end } | null }, slotStepMin, bookingWindowDays }
+ * - schedule: { workingHours: { [isoWeekday]: { start, end } | null }, slotStepMin, bookingWindowDays,
+ *              dayHours?: { "YYYY-MM-DD": { start, end } } (індивідуальний графік окремих дат) }
  * - unavailable: { "YYYY-MM-DD": { allDay: boolean, busy: [{ start: "HH:MM", end: "HH:MM" }] } }
  *   (з RPC get_unavailable_intervals: зайняті записи + заблокований час, без персональних даних)
  * - durationMin: тривалість обраної послуги
@@ -28,9 +29,13 @@ export function isoWeekday(isoDate) {
   return weekday === 0 ? 7 : weekday
 }
 
-/** Робочі години дня або null, якщо вихідний. */
+/**
+ * Робочі години дня або null, якщо вихідний.
+ * Індивідуальний графік дати (schedule.dayHours, таблиця day_hours) має пріоритет над тижневим,
+ * так само як у prepare_booking() у базі.
+ */
 export const getWorkingHours = (isoDate, schedule) =>
-  schedule.workingHours[isoWeekday(isoDate)] ?? null
+  schedule.dayHours?.[isoDate] ?? schedule.workingHours[isoWeekday(isoDate)] ?? null
 
 /** Чи перетинаються [aStart, aEnd) і [bStart, bEnd) (у хвилинах). */
 const overlaps = (aStart, aEnd, bStart, bEnd) => aStart < bEnd && bStart < aEnd

@@ -121,8 +121,15 @@ vercel.json          запасний варіант (Vercel), той самий
 
 ## Запис на візит (модель «інтервали»)
 
-- Кожна послуга має `durationMin`. Розклад: `workingHours` за ISO-днями (1 = пн … 7 = нд, `null` = вихідний),
-  `slotStepMin` (крок сітки початків, 30 хв), `bookingWindowDays`.
+- Кожна послуга має `durationMin` і необов'язкову верхню межу `durationMax` (на сайті «3-4 godz.»;
+  так само ціна `price` + `priceMax` -> «450-600 zł»). Запис займає в розкладі **верхню межу**
+  (`bookingDuration()` у `utils/format.js`, `coalesce(duration_max, duration_min)` у `prepare_booking()`).
+  Розклад: `workingHours` за ISO-днями (1 = пн … 7 = нд, `null` = вихідний),
+  `slotStepMin` (крок сітки початків, 30 хв), `bookingWindowDays`, `dayHours`.
+- **Свій графік окремої дати** (`day_hours`, міграція `20261201120000_day_hours.sql`): години дати замінюють
+  тижневий графік (можна й відкрити вихідний); `getWorkingHours()` бере `schedule.dayHours[date]`, база те саме
+  в `prepare_booking()`. Закритий цілий день (`time_off`) має пріоритет. В адмінці блок «Графік цього дня» в панелі дня,
+  у календарі пунктирна золота рамка.
 - Зайнятість: `unavailable = { "YYYY-MM-DD": { allDay, busy: [{ start, end }] } }`
   (з RPC `get_unavailable_intervals`, без персональних даних).
 - `utils/availability.js` -> `getDayAvailability(date, schedule, unavailable, durationMin)` повертає `freeTimes`:
@@ -140,11 +147,11 @@ vercel.json          запасний варіант (Vercel), той самий
 | Що | Джерело (Supabase підключено) | Фолбек без Supabase |
 |---|---|---|
 | Категорії послуг | `service_categories` | `serviceCategoryIds` + `t.services.categories` |
-| Послуги, ціни, тривалість | `services` (`category`, `price`, `price_from`, `duration_min`, `popular`) | `data/services.js` + `t.services.items` |
+| Послуги, ціни, тривалість | `services` (`category`, `price`, `price_max`, `price_from`, `duration_min`, `duration_max`, `popular`) | `data/services.js` + `t.services.items` |
 | Портфоліо | `portfolio_items` + Storage `portfolio` | `data/portfolio.js` + `t.portfolio.items` |
 | Категорії портфоліо | `portfolio_categories` | `portfolioCategoryIds` + `t.portfolio.categories` |
 | Відгуки | `testimonials` | `data/testimonials.js` + `t.testimonials.items` |
-| Розклад | `schedule_settings` (`working_hours` jsonb, `slot_step_min`, `booking_window_days`) | `data/booking.js` (`defaultSchedule`) |
+| Розклад | `schedule_settings` (`working_hours` jsonb, `slot_step_min`, `booking_window_days`) + `day_hours` (від сьогодні) | `data/booking.js` (`defaultSchedule`), без `dayHours` |
 | Зайнятий час | RPC `get_unavailable_intervals(from_date, to_date)` | порожньо |
 | Заявки | `bookings` (insert) | `VITE_BOOKING_ENDPOINT` або localStorage (демо) |
 | Тексти UI, About, FAQ, «Візит», контакти | словники `i18n/locales/*.js` | те саме |
@@ -196,10 +203,11 @@ vercel.json          запасний варіант (Vercel), той самий
 
 | Таблиця / функція | Призначення |
 |---|---|
-| `service_categories`, `services` | прайс; `services.duration_min` (15-600, крок 5), FK на категорію `on delete restrict` |
+| `service_categories`, `services` | прайс; `services.duration_min` (15-600, крок 5), `duration_max` / `price_max` (null або більше за мінімум; міграція `20261201000000_service_ranges.sql`), FK на категорію `on delete restrict` |
 | `portfolio_categories`, `portfolio_items` | портфоліо; FK `on delete restrict` |
 | `testimonials` | відгуки |
 | `schedule_settings` | один рядок: `working_hours` jsonb (ключі `"1"`-`"7"`, `null` = вихідний; CHECK `is_valid_working_hours`), `slot_step_min` (15/20/30/60), `booking_window_days` |
+| `day_hours` | свій графік дати: `day` (PK), `start_time` < `end_time`; читають усі, змінює адмін; замінює `working_hours` для цієї дати |
 | `time_off` | вихідні/відпустки: без годин = цілі дні `starts_on..ends_on`; з годинами = проміжок в один день |
 | `bookings` | заявки; `end_time` генерується з `start_time + duration_min`; `service_title` - знімок назви; exclusion `bookings_no_overlap` для статусів new/confirmed/done |
 | `prepare_booking()` (тригер before insert) | бере тривалість і назву з послуги; для відвідувача перевіряє вікно дат, години, сітку, time_off, накладання |
@@ -224,7 +232,8 @@ admin/
   pages/Bookings/        заявки (Realtime), BookingCard (статуси, перенесення), ManualBookingForm (запис по телефону),
                          ClientsTable
   pages/Schedule/        календар місяця, DayPanel (хронологія дня, вільні проміжки, закрити години/дні),
-                         ScheduleSettingsCard (графік тижня, крок, вікно), scheduleUtils (describeDay, freeWindows)
+                         ScheduleSettingsCard (графік тижня, крок, вікно), scheduleUtils (describeDay, freeWindows);
+                         DayPanel також задає свій графік дати (day_hours)
   pages/Services/        прайс: категорії + послуги, згруповані за категорією (порядок - в межах категорії)
   pages/Portfolio/, pages/Testimonials/
 ```

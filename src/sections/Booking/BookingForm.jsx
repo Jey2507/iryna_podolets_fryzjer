@@ -3,7 +3,7 @@ import useContent from '../../content/useContent'
 import { PRIVACY_PATH } from '../../data/site'
 import { localize } from '../../i18n/localize'
 import useI18n from '../../i18n/useI18n'
-import { formatDuration, formatPrice, toInputDate } from '../../utils/format'
+import { formatDurationRange, formatPriceRange, toInputDate } from '../../utils/format'
 import FormField from './FormField'
 
 /** Форма запису. Уся логіка - в useBookingForm, тут лише розмітка. */
@@ -86,9 +86,9 @@ export default function BookingForm({ form }) {
               <optgroup key={category.id} label={localize(category.label, lang)}>
                 {items.map((service) => (
                   <option key={service.id} value={service.id}>
-                    {localize(service.title, lang)} · {formatDuration(service.durationMin, t)} ·{' '}
-                    {service.priceFrom ? `${t.services.from} ` : ''}
-                    {formatPrice(service.price, lang)}
+                    {localize(service.title, lang)} · {formatDurationRange(service.durationMin, service.durationMax, t)} ·{' '}
+                    {service.priceFrom && !service.priceMax ? `${t.services.from} ` : ''}
+                    {formatPriceRange(service.price, service.priceMax, lang)}
                   </option>
                 ))}
               </optgroup>

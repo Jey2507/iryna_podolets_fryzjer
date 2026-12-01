@@ -8,19 +8,23 @@ export const timeOffForDay = (day, timeOff) =>
 /**
  * Усе про один день для календаря і панелі дня.
  * @returns {{
- *   hours: {start, end} | null,     // робочі години за графіком тижня
+ *   hours: {start, end} | null,     // робочі години дня (індивідуальні або за графіком тижня)
+ *   weekHours: {start, end} | null, // години за графіком тижня
+ *   customHours: {start, end} | null, // індивідуальний графік цього дня (day_hours)
  *   dayOff: object | undefined,     // запис time_off на весь день (вихідний / відпустка)
  *   partialOff: object[],           // закриті години
  *   bookings: object[],             // активні візити цього дня
  *   isClosed: boolean,
  * }}
  */
-export function describeDay(day, { settings, timeOff, bookings }) {
+export function describeDay(day, { settings, dayHours = {}, timeOff, bookings }) {
   const entries = timeOffForDay(day, timeOff)
-  const hours = getWorkingHours(day, settings)
+  const hours = getWorkingHours(day, { ...settings, dayHours })
   const dayOff = entries.find((entry) => entry.start_time === null)
   return {
     hours,
+    weekHours: getWorkingHours(day, { ...settings, dayHours: {} }),
+    customHours: dayHours[day] ?? null,
     dayOff,
     partialOff: entries.filter((entry) => entry.start_time !== null),
     bookings: bookings.filter(

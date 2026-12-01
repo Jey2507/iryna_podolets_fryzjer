@@ -46,7 +46,8 @@ export default function ScheduleSettingsCard({ initial, onSave }) {
     <section className="schedule__settings a-card a-stack">
       <h2 className="a-section-title">Графік роботи</h2>
       <p className="a-muted schedule__settings-hint">
-        Звичайний тиждень. Окремі вихідні, відпустки й перерви закривайте в календарі вище.
+        Звичайний тиждень. Інші години для окремої дати, вихідні, відпустки й перерви задавайте в
+        календарі вище.
       </p>
 
       <ul className="week-hours">

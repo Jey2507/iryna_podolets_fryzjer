@@ -1,4 +1,5 @@
 import {
+  mapDayHours,
   mapPortfolioCategory,
   mapPortfolioItem,
   mapSchedule,
@@ -8,13 +9,14 @@ import {
   mapUnavailableIntervals,
 } from '../content/mappers'
 import { supabase, unwrap } from '../lib/supabase'
+import { toInputDate } from '../utils/format'
 
 /**
  * Завантажує весь публічний контент сайту з Supabase.
  * RLS віддає відвідувачам лише активні/опубліковані записи.
  */
 export async function fetchSiteContent() {
-  const [serviceCategories, services, portfolioCategories, portfolio, testimonials, schedule] =
+  const [serviceCategories, services, portfolioCategories, portfolio, testimonials, schedule, dayHours] =
     await Promise.all([
       supabase.from('service_categories').select('*').order('sort_order'),
       supabase.from('services').select('*').eq('is_active', true).order('sort_order'),
@@ -22,6 +24,8 @@ export async function fetchSiteContent() {
       supabase.from('portfolio_items').select('*').eq('is_published', true).order('sort_order'),
       supabase.from('testimonials').select('*').eq('is_published', true).order('sort_order'),
       supabase.from('schedule_settings').select('*').single(),
+      // індивідуальний графік окремих днів (минулі дні формі не потрібні)
+      supabase.from('day_hours').select('day, start_time, end_time').gte('day', toInputDate(0)),
     ])
 
   return {
@@ -30,7 +34,11 @@ export async function fetchSiteContent() {
     portfolioCategories: unwrap(portfolioCategories).map(mapPortfolioCategory),
     portfolio: unwrap(portfolio).map(mapPortfolioItem),
     testimonials: unwrap(testimonials).map(mapTestimonial),
-    schedule: mapSchedule(unwrap(schedule)),
+    schedule: {
+      ...mapSchedule(unwrap(schedule)),
+      // без таблиці (міграцію ще не виконано) - просто графік тижня, решта контенту з бази
+      dayHours: dayHours.error ? {} : mapDayHours(dayHours.data),
+    },
   }
 }
 

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Button from '../../../components/Button/Button'
 import Icon from '../../../components/Icon/Icon'
-import { formatPrice } from '../../../utils/format'
+import { formatPriceRange } from '../../../utils/format'
 import {
   MAIN_LANG,
   adminText,
@@ -23,10 +23,12 @@ const toDraft = (row, categories) => ({
   id: row?.id ?? '',
   category: row?.category ?? categories[0]?.id ?? '',
   price: String(row?.price ?? ''),
+  price_max: row?.price_max == null ? '' : String(row.price_max),
   price_from: row?.price_from ?? false,
   popular: row?.popular ?? false,
   is_active: row?.is_active ?? true,
   duration_min: String(row?.duration_min ?? 60),
+  duration_max: row?.duration_max == null ? '' : String(row.duration_max),
   title: { ...emptyLocalized(), ...row?.title },
   description: { ...emptyLocalized(), ...row?.description },
 })
@@ -36,10 +38,12 @@ const fromDraft = (draft) => ({
   id: draft.id.trim(),
   category: draft.category,
   price: Number(draft.price),
-  price_from: draft.price_from,
+  price_max: draft.price_max === '' ? null : Number(draft.price_max),
+  price_from: draft.price_max === '' && draft.price_from,
   popular: draft.popular,
   is_active: draft.is_active,
   duration_min: Number(draft.duration_min),
+  duration_max: draft.duration_max === '' ? null : Number(draft.duration_max),
   title: draft.title,
   description: draft.description,
 })
@@ -76,8 +80,20 @@ export default function ServiceEditor({
     if (draft.price === '' || !(Number(draft.price) >= 0)) {
       return setStatus({ type: 'error', message: 'Вкажіть ціну.' })
     }
+    if (draft.price_max !== '' && !(Number(draft.price_max) > Number(draft.price))) {
+      return setStatus({ type: 'error', message: 'Ціна «до» має бути більшою за ціну «від» (або порожньою).' })
+    }
     if (!isValidDuration(draft.duration_min)) {
       return setStatus({ type: 'error', message: 'Тривалість: від 15 до 600 хвилин, кратно 5.' })
+    }
+    if (
+      draft.duration_max !== '' &&
+      !(isValidDuration(draft.duration_max) && Number(draft.duration_max) > Number(draft.duration_min))
+    ) {
+      return setStatus({
+        type: 'error',
+        message: 'Тривалість «до»: більша за «від», до 600 хвилин, кратно 5 (або порожня).',
+      })
     }
     if (!draft.title[MAIN_LANG].trim()) {
       return setStatus({ type: 'error', message: 'Вкажіть назву польською (основна мова сайту).' })
@@ -108,8 +124,10 @@ export default function ServiceEditor({
           </span>
           {!isNew && (
             <span className="a-editor__meta">
-              {service.price_from && 'від '}
-              {formatPrice(service.price, 'uk')} · {formatMinutes(service.duration_min)}
+              {service.price_from && !service.price_max && 'від '}
+              {formatPriceRange(service.price, service.price_max, 'uk')} ·{' '}
+              {formatMinutes(service.duration_min)}
+              {service.duration_max && ` - ${formatMinutes(service.duration_max)}`}
             </span>
           )}
           {service?.popular && <span className="a-badge a-badge--accent">Виділена</span>}
@@ -149,7 +167,7 @@ export default function ServiceEditor({
           </div>
 
           <div className="a-grid-2">
-            <Field label="Ціна, zł">
+            <Field label="Ціна, zł" hint="Мінімальна або точна ціна">
               <input
                 type="number"
                 min={0}
@@ -160,10 +178,31 @@ export default function ServiceEditor({
               />
             </Field>
             <Field
+              label="Ціна «до», zł"
+              hint={
+                draft.price_max === ''
+                  ? "Необов'язково. Заповніть, щоб показати діапазон, напр. 450-600 zł"
+                  : `На сайті: ${formatPriceRange(Number(draft.price), Number(draft.price_max), 'uk')}`
+              }
+            >
+              <input
+                type="number"
+                min={0}
+                step={10}
+                className="a-input"
+                placeholder="-"
+                value={draft.price_max}
+                onChange={(event) => setField('price_max', event.target.value)}
+              />
+            </Field>
+          </div>
+
+          <div className="a-grid-2">
+            <Field
               label="Тривалість, хв"
               hint={
                 isValidDuration(draft.duration_min)
-                  ? `${formatMinutes(Number(draft.duration_min))}. Стільки часу займе запис у розкладі.`
+                  ? `${formatMinutes(Number(draft.duration_min))}. Мінімальна або точна тривалість.`
                   : 'Від 15 до 600 хвилин, кратно 5'
               }
             >
@@ -177,14 +216,37 @@ export default function ServiceEditor({
                 onChange={(event) => setField('duration_min', event.target.value)}
               />
             </Field>
+            <Field
+              label="Тривалість «до», хв"
+              hint={
+                draft.duration_max === ''
+                  ? `Необов'язково. Запис займе в розкладі ${formatMinutes(Number(draft.duration_min)) || '-'}.`
+                  : isValidDuration(draft.duration_max)
+                    ? `${formatMinutes(Number(draft.duration_max))}. Стільки часу займе запис у розкладі.`
+                    : 'Від 15 до 600 хвилин, кратно 5'
+              }
+            >
+              <input
+                type="number"
+                min={15}
+                max={600}
+                step={15}
+                className="a-input"
+                placeholder="-"
+                value={draft.duration_max}
+                onChange={(event) => setField('duration_max', event.target.value)}
+              />
+            </Field>
           </div>
 
           <div className="a-row">
-            <Checkbox
-              label="Ціна «від»"
-              checked={draft.price_from}
-              onChange={(v) => setField('price_from', v)}
-            />
+            {draft.price_max === '' && (
+              <Checkbox
+                label="Ціна «від»"
+                checked={draft.price_from}
+                onChange={(v) => setField('price_from', v)}
+              />
+            )}
             <Checkbox
               label="Виділити (позначка «Specjalność»)"
               checked={draft.popular}

@@ -1,7 +1,7 @@
 import Icon from '../../components/Icon/Icon'
 import { localize } from '../../i18n/localize'
 import useI18n from '../../i18n/useI18n'
-import { formatDuration, formatPrice } from '../../utils/format'
+import { formatDurationRange, formatPriceRange } from '../../utils/format'
 
 /** Рядок прайсу: назва, опис, тривалість, ціна і кнопка запису на цю послугу. */
 export default function ServiceItem({ service, onSelect }) {
@@ -19,14 +19,16 @@ export default function ServiceItem({ service, onSelect }) {
         {description && <p className="service-item__description">{description}</p>}
         <p className="service-item__duration">
           <Icon name="clock" size={14} />
-          {formatDuration(service.durationMin, t)}
+          {formatDurationRange(service.durationMin, service.durationMax, t)}
         </p>
       </div>
 
       <div className="service-item__side">
         <p className="service-item__price">
-          {service.priceFrom && <span className="service-item__price-from">{t.services.from}</span>}
-          {formatPrice(service.price, lang)}
+          {service.priceFrom && !service.priceMax && (
+            <span className="service-item__price-from">{t.services.from}</span>
+          )}
+          {formatPriceRange(service.price, service.priceMax, lang)}
         </p>
         <button
           type="button"

@@ -283,5 +283,57 @@ ok('category with services is protected', e?.code === '23001', e?.message)
 e = await err(() => asAnon(`delete from public.services where id='toning'`))
 ok('anon cannot delete services', (await count('public.services')) === 12, e?.message)
 
+// діапазони «від - до»: запис займає верхню межу тривалості
+e = await err(() => asAdmin(`update public.services set duration_max=60 where id='toning'`))
+ok('duration_max must be greater than duration_min', e?.code === '23514', e?.message)
+e = await err(() => asAdmin(`update public.services set price_max=100 where id='toning'`))
+ok('price_max must be greater than price', e?.code === '23514', e?.message)
+ok(
+  'admin sets ranges (60-90 min, 150-200 zl)',
+  !(await err(() => asAdmin(`update public.services set duration_max=90, price_max=200 where id='toning'`))),
+)
+ok('anon books ranged service', !(await err(() => book(fri, '15:00', 'toning'))))
+const ranged = (await db.query(`select duration_min, end_time::text from public.bookings where visit_date=$1 and start_time='15:00'`, [fri])).rows[0]
+ok('  -> booking takes max duration (90 min)', ranged?.duration_min === 90 && ranged?.end_time === '16:30:00', JSON.stringify(ranged))
+ok(
+  'admin can still set own shorter duration',
+  !(await err(() =>
+    asAdmin(
+      `insert into public.bookings (name, phone, service_id, visit_date, start_time, duration_min, status) values ('Ola','+48 600 000 000','toning',$1,'16:30', 60, 'confirmed')`,
+      [fri],
+    ),
+  )),
+)
+
+// індивідуальний графік дня (day_hours) замінює графік тижня для однієї дати
+{
+  const mon2 = await day(1, 1) // вихідний за графіком тижня
+  const sat2 = await day(6, 1) // за графіком 09:00-14:00
+  e = await err(() => asAnon(`insert into public.day_hours (day, start_time, end_time) values ($1, '10:00', '14:00')`, [mon2]))
+  ok('anon cannot set day hours', /row-level security/.test(e?.message ?? ''), e?.message)
+  e = await err(() => asAdmin(`insert into public.day_hours (day, start_time, end_time) values ($1, '14:00', '10:00')`, [mon2]))
+  ok('day hours: start must be before end', e?.code === '23514', e?.message)
+  await asAdmin(
+    `insert into public.day_hours (day, start_time, end_time) values ($1, '10:00', '14:00'), ($2, '12:00', '19:00')`,
+    [mon2, sat2],
+  )
+  const anonDH = await asAnon(`select day::text, start_time::text from public.day_hours order by day`)
+  ok('anon reads day hours', anonDH.rows.length === 2, JSON.stringify(anonDH.rows))
+  ok('Monday with own hours: 10:00 allowed', !(await err(() => book(mon2, '10:00', 'toning'))))
+  e = await err(() => book(mon2, '13:30', 'toning'))
+  ok('Monday with own hours: past 14:00 rejected', has(e, 'SLOT_UNAVAILABLE'), e?.message)
+  e = await err(() => book(sat2, '09:00', 'toning'))
+  ok('Saturday own hours 12-19: 09:00 rejected', has(e, 'SLOT_UNAVAILABLE'), e?.message)
+  ok('Saturday own hours 12-19: 17:00 allowed', !(await err(() => book(sat2, '17:00', 'toning'))))
+  e = await err(() => book(sat2, '12:15', 'toning'))
+  ok('own hours: grid counts from own start', has(e, 'SLOT_UNAVAILABLE'), e?.message)
+  await asAdmin(`insert into public.time_off (starts_on, ends_on) values ($1, $1)`, [mon2])
+  e = await err(() => book(mon2, '12:00', 'toning'))
+  ok('time_off day wins over own hours', has(e, 'SLOT_UNAVAILABLE'), e?.message)
+  await asAdmin(`delete from public.day_hours where day = $1`, [sat2])
+  e = await err(() => book(sat2, '14:00', 'toning'))
+  ok('after reset: weekly hours again (Sat closes 14:00)', has(e, 'SLOT_UNAVAILABLE'), e?.message)
+}
+
 console.log(`\n${pass} passed, ${fail} failed`)
 process.exit(fail ? 1 : 0)

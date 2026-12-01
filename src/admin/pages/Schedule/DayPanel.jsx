@@ -15,16 +15,43 @@ const shortDate = (isoDate) => formatAdminDate(isoDate, { weekday: undefined, ye
 /**
  * Керування одним днем: хронологія (візити + закритий час), вільні проміжки,
  * закрити весь день / години / відпустку з цього дня.
- * info - результат describeDay(); onAddTimeOff / onRemoveTimeOff повертають true при успіху.
+ * Свій графік дня (day_hours) замінює графік тижня лише для цієї дати.
+ * info - результат describeDay(); колбеки повертають true при успіху.
  */
-export default function DayPanel({ day, info, isBusy, onAddTimeOff, onRemoveTimeOff }) {
-  const { hours, dayOff, partialOff, bookings } = info
+export default function DayPanel({
+  day,
+  info,
+  isBusy,
+  onAddTimeOff,
+  onRemoveTimeOff,
+  onSaveDayHours,
+  onResetDayHours,
+}) {
+  const { hours, weekHours, customHours, dayOff, partialOff, bookings } = info
+  const [dayStart, setDayStart] = useState(hours?.start ?? '10:00')
+  const [dayEnd, setDayEnd] = useState(hours?.end ?? '18:00')
   const [closeFrom, setCloseFrom] = useState(hours?.start ?? '10:00')
   const [closeTo, setCloseTo] = useState(hours?.end ?? '12:00')
   const [vacationTo, setVacationTo] = useState(day)
   const [note, setNote] = useState('')
 
   const windows = freeWindows(info)
+  const isDayHoursValid = Boolean(dayStart && dayEnd) && dayStart < dayEnd
+  const isDayHoursChanged = dayStart !== hours?.start || dayEnd !== hours?.end
+  // візити, що не вміщаються в нові години (база їх не чіпає, це лише підказка)
+  const outsideBookings = isDayHoursValid
+    ? bookings.filter(
+        (booking) => shortTime(booking.start_time) < dayStart || shortTime(booking.end_time) > dayEnd,
+      )
+    : []
+  const weekHoursLabel = weekHours ? `${weekHours.start}-${weekHours.end}` : 'вихідний'
+
+  const resetDayHours = async () => {
+    if (await onResetDayHours()) {
+      setDayStart(weekHours?.start ?? '10:00')
+      setDayEnd(weekHours?.end ?? '18:00')
+    }
+  }
   const timeline = [
     ...bookings.map((booking) => ({ type: 'booking', start: booking.start_time, item: booking })),
     ...partialOff.map((entry) => ({ type: 'off', start: entry.start_time, item: entry })),
@@ -47,9 +74,52 @@ export default function DayPanel({ day, info, isBusy, onAddTimeOff, onRemoveTime
       <div className="day-panel__head">
         <h2 className="a-section-title day-panel__title">{formatAdminDate(day)}</h2>
         <p className="a-muted">
-          {hours ? `Робочі години: ${hours.start}-${hours.end}` : 'Вихідний за графіком тижня'}
+          {customHours
+            ? `Свій графік дня: ${customHours.start}-${customHours.end} (за графіком тижня: ${weekHoursLabel})`
+            : hours
+              ? `Робочі години: ${hours.start}-${hours.end}`
+              : 'Вихідний за графіком тижня'}
         </p>
       </div>
+
+      {!dayOff && (
+        <div className={`day-panel__hours${customHours ? ' day-panel__hours--custom' : ''}`}>
+          <p className="day-panel__label">Графік цього дня</p>
+          <div className="day-panel__row">
+            <Field label="Працюю з">
+              <input type="time" step={300} className="a-input" value={dayStart} onChange={(e) => setDayStart(e.target.value)} />
+            </Field>
+            <Field label="до">
+              <input type="time" step={300} className="a-input" value={dayEnd} onChange={(e) => setDayEnd(e.target.value)} />
+            </Field>
+            <Button
+              size="sm"
+              disabled={isBusy || !isDayHoursValid || !isDayHoursChanged}
+              onClick={() => onSaveDayHours(dayStart, dayEnd)}
+            >
+              {customHours ? 'Зберегти' : 'Поставити свій графік'}
+            </Button>
+            {customHours && (
+              <Button size="sm" variant="outline" disabled={isBusy} onClick={resetDayHours}>
+                Як зазвичай
+              </Button>
+            )}
+          </div>
+          <p className="a-muted day-panel__hint">
+            Лише для цієї дати, графік тижня не зміниться. Так можна відкрити й вихідний.
+            Сайт покаже вільні години за цим графіком з урахуванням тривалості послуги.
+          </p>
+          {outsideBookings.length > 0 && (
+            <p className="day-panel__alert">
+              Не вміщаються в ці години:{' '}
+              {outsideBookings
+                .map((booking) => `${shortTime(booking.start_time)}-${shortTime(booking.end_time)} ${booking.name}`)
+                .join(', ')}
+              . Самі візити не зміняться: за потреби перенесіть їх у «Заявках».
+            </p>
+          )}
+        </div>
+      )}
 
       {dayOff && (
         <div className="day-panel__closed">

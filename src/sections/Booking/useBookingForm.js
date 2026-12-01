@@ -4,6 +4,7 @@ import { initialBookingValues } from '../../data/booking'
 import useI18n from '../../i18n/useI18n'
 import { submitBooking } from '../../services/bookingService'
 import { getDayAvailability } from '../../utils/availability'
+import { bookingDuration } from '../../utils/format'
 import { validateBooking } from '../../utils/validation'
 import { withViewTransition } from '../../utils/viewTransition'
 
@@ -34,7 +35,7 @@ export default function useBookingForm(preset) {
   const [submittedBooking, setSubmittedBooking] = useState(null)
   const [prevPreset, setPrevPreset] = useState(preset)
 
-  const durationOf = (serviceId) => services.find((item) => item.id === serviceId)?.durationMin
+  const durationOf = (serviceId) => bookingDuration(services.find((item) => item.id === serviceId))
   const availabilityFor = (state) =>
     getDayAvailability(state.date, schedule, unavailable, durationOf(state.service))
 

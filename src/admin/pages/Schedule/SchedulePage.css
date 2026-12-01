@@ -92,6 +92,12 @@
   background: var(--c-bg-alt);
 }
 
+/* свій графік дня: пунктирна золота рамка */
+.calendar__day--custom {
+  border-style: dashed;
+  border-color: rgba(var(--c-gold-rgb), 0.7);
+}
+
 .calendar__day--today .calendar__num {
   color: var(--c-accent);
   text-decoration: underline;
@@ -192,6 +198,11 @@
   background: var(--c-bg-alt);
 }
 
+.calendar__swatch--custom {
+  border-style: dashed;
+  border-color: rgba(var(--c-gold-rgb), 0.7);
+}
+
 /* ---------- панель дня ---------- */
 .day-panel {
   display: grid;
@@ -212,6 +223,33 @@
   border: 1px solid rgba(var(--c-error-rgb), 0.4);
   border-radius: var(--radius-sm);
   background: rgba(var(--c-error-rgb), 0.08);
+}
+
+.day-panel__hours {
+  display: grid;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-sm);
+}
+
+.day-panel__hours--custom {
+  border-style: dashed;
+  border-color: rgba(var(--c-gold-rgb), 0.7);
+}
+
+.day-panel__label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.day-panel__hint {
+  font-size: 13px;
+}
+
+.day-panel__alert {
+  color: var(--c-error);
+  font-size: 13px;
 }
 
 .day-panel__free {
