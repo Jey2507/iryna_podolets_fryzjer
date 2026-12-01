@@ -66,6 +66,8 @@ export default function ManualBookingForm({ services, onCreate, onCancel }) {
       <h2 className="a-section-title">Записати клієнтку</h2>
       <p className="a-muted manual-booking__hint">
         Для записів по телефону чи з Instagram. Запис одразу підтверджений і займає час у розкладі.
+        Якщо візит виходить за робочі години, день сам отримає свій графік, а час між звичайними годинами
+        і візитом закриється для запису з сайту (видно в «Розкладі»).
       </p>
 
       <div className="a-grid-2">

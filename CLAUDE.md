@@ -130,6 +130,11 @@ vercel.json          запасний варіант (Vercel), той самий
   тижневий графік (можна й відкрити вихідний); `getWorkingHours()` бере `schedule.dayHours[date]`, база те саме
   в `prepare_booking()`. Закритий цілий день (`time_off`) має пріоритет. В адмінці блок «Графік цього дня» в панелі дня,
   у календарі пунктирна золота рамка.
+- **Автоматичний свій графік** (міграція `20261201130000_auto_day_hours.sql`): тригер `bookings_fit_day_hours`
+  (after insert/update активного візиту) викликає `fit_day_hours()`, яка розширює години дати в `day_hours`, щоб візит
+  вмістився (у вихідний - рівно на час візиту), а проміжок між старими годинами і візитом закриває в `time_off`
+  (нотатка «Авто: поза звичайним графіком»), щоб він не відкрився для запису з сайту. Лише розширює, ніколи не звужує. `fit_day_hours` напряму не викликається
+  (`revoke execute`), бо пише в обхід RLS.
 - Зайнятість: `unavailable = { "YYYY-MM-DD": { allDay, busy: [{ start, end }] } }`
   (з RPC `get_unavailable_intervals`, без персональних даних).
 - `utils/availability.js` -> `getDayAvailability(date, schedule, unavailable, durationMin)` повертає `freeTimes`:

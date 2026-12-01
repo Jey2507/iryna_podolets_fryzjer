@@ -318,7 +318,11 @@ ok(
     [mon2, sat2],
   )
   const anonDH = await asAnon(`select day::text, start_time::text from public.day_hours order by day`)
-  ok('anon reads day hours', anonDH.rows.length === 2, JSON.stringify(anonDH.rows))
+  ok(
+    'anon reads day hours',
+    [mon2, sat2].every((d) => anonDH.rows.some((r) => r.day === d)),
+    JSON.stringify(anonDH.rows),
+  )
   ok('Monday with own hours: 10:00 allowed', !(await err(() => book(mon2, '10:00', 'toning'))))
   e = await err(() => book(mon2, '13:30', 'toning'))
   ok('Monday with own hours: past 14:00 rejected', has(e, 'SLOT_UNAVAILABLE'), e?.message)
@@ -333,6 +337,89 @@ ok(
   await asAdmin(`delete from public.day_hours where day = $1`, [sat2])
   e = await err(() => book(sat2, '14:00', 'toning'))
   ok('after reset: weekly hours again (Sat closes 14:00)', has(e, 'SLOT_UNAVAILABLE'), e?.message)
+}
+
+// візит адміна поза графіком сам робить день індивідуальним (bookings_fit_day_hours)
+{
+  const hoursOf = async (d) =>
+    (await db.query(`select start_time::text s, end_time::text e from public.day_hours where day = $1`, [d])).rows[0]
+  const own = await hoursOf(tue)
+  ok('admin visit 19:00-21:00 on Tue extends day to 09:00-21:00', own?.s === '09:00:00' && own?.e === '21:00:00', JSON.stringify(own))
+
+  const wed2 = await day(3, 1)
+  await asAdmin(
+    `insert into public.bookings (name, phone, visit_date, start_time, duration_min, status) values ('Ola','+48 600 000 000',$1,'10:00', 60, 'confirmed')`,
+    [wed2],
+  )
+  ok('visit inside weekly hours: no own schedule', !(await hoursOf(wed2)))
+  await asAdmin(`update public.bookings set start_time='07:30' where visit_date=$1 and start_time='10:00'`, [wed2])
+  const moved = await hoursOf(wed2)
+  ok('moving visit to 07:30 extends start', moved?.s === '07:30:00' && moved?.e === '18:00:00', JSON.stringify(moved))
+
+  const mon3 = await day(1, 2)
+  await asAdmin(
+    `insert into public.bookings (name, phone, visit_date, start_time, duration_min, status) values ('Ola','+48 600 000 000',$1,'11:00', 90, 'confirmed')`,
+    [mon3],
+  )
+  const monday = await hoursOf(mon3)
+  ok('visit on a day off: own schedule = the visit', monday?.s === '11:00:00' && monday?.e === '12:30:00', JSON.stringify(monday))
+  await asAdmin(`update public.bookings set status='cancelled' where visit_date=$1`, [mon3])
+  ok('cancelling does not shrink own schedule', Boolean(await hoursOf(mon3)))
+
+  // проміжок між старими годинами і візитом закривається сам (time_off)
+  const gapsOf = async (d) =>
+    (
+      await db.query(
+        `select start_time::text || '-' || end_time::text g from public.time_off
+         where starts_on = $1 and start_time is not null and note like 'Авто:%' order by start_time`,
+        [d],
+      )
+    ).rows.map((r) => r.g)
+  const tueGaps = await gapsOf(tue)
+  // вівторок: 18:00-19:00 і 19:00-21:00 ідуть впритул до кінця дня (18:00) - проміжку немає
+  ok('Tue visits right after closing: no gap', tueGaps.length === 0, JSON.stringify(tueGaps))
+  const wedGaps = await gapsOf(wed2)
+  ok('Wed 08:30-09:00 gap before opening closed', wedGaps.join() === '08:30:00-09:00:00', JSON.stringify(wedGaps))
+  await asAdmin(
+    `insert into public.bookings (name, phone, visit_date, start_time, duration_min, status) values ('Ola','+48 600 000 000',$1,'15:00', 60, 'confirmed')`,
+    [mon3],
+  )
+  const monday2 = await hoursOf(mon3)
+  const monGaps = await gapsOf(mon3)
+  ok(
+    'day off, 2nd visit 15:00: hours 11:00-16:00, gap 12:30-15:00 closed',
+    monday2?.s === '11:00:00' && monday2?.e === '16:00:00' && monGaps.join() === '12:30:00-15:00:00',
+    JSON.stringify({ monday2, monGaps }),
+  )
+  e = await err(() => book(mon3, '13:00', 'women-cut'))
+  ok('  -> visitor cannot book inside the closed gap', has(e, 'SLOT_UNAVAILABLE'), e?.message)
+  ok('  -> but can book the freed cancelled time 11:00', !(await err(() => book(mon3, '11:00', 'women-cut'))))
+  const visitInside = (await db.query(`select count(*)::int n from public.time_off where starts_on = $1`, [mon3])).rows[0].n
+  ok('visit inside own hours adds no gaps', visitInside === 1, String(visitInside))
+
+  // міграція виправляє візити, що вже стояли поза графіком до неї
+  const thu = await day(4)
+  await db.exec(`alter table public.bookings disable trigger bookings_fit_day_hours`)
+  await asAdmin(
+    `insert into public.bookings (name, phone, visit_date, start_time, duration_min, status) values ('Myroslava','+48 600 000 000',$1,'19:00', 60, 'confirmed')`,
+    [thu],
+  )
+  await db.exec(`alter table public.bookings enable trigger bookings_fit_day_hours`)
+  ok('before migration: no own schedule', !(await hoursOf(thu)))
+  await db.exec(readFileSync(supabaseDir + 'migrations/20261201130000_auto_day_hours.sql', 'utf8'))
+  const fixed = await hoursOf(thu)
+  ok('migration backfills old visit 19:00-20:00 (Thu 10-19) -> 10:00-20:00', fixed?.s === '10:00:00' && fixed?.e === '20:00:00', JSON.stringify(fixed))
+  const countAuto = async () =>
+    (await db.query(`select count(*)::int n from public.time_off where note like 'Авто:%'`)).rows[0].n
+  const autoBefore = await countAuto()
+  await db.exec(readFileSync(supabaseDir + 'migrations/20261201130000_auto_day_hours.sql', 'utf8'))
+  const autoAfter = await countAuto()
+  ok('re-running the migration adds no duplicate gaps', autoBefore === autoAfter, `${autoBefore} -> ${autoAfter}`)
+
+  e = await err(() => asAnon(`select public.fit_day_hours($1, '05:00', '06:00')`, [mon3]))
+  ok('anon cannot call fit_day_hours', /permission denied/.test(e?.message ?? ''), e?.message)
+  e = await err(() => asAdmin(`select public.fit_day_hours($1, '05:00', '06:00')`, [mon3]))
+  ok('authenticated cannot call fit_day_hours directly', /permission denied/.test(e?.message ?? ''), e?.message)
 }
 
 console.log(`\n${pass} passed, ${fail} failed`)
