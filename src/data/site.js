@@ -33,7 +33,7 @@ export const stats = [
   { id: 'courses', value: '15+' },
 ]
 
-/** Контакти. Графік роботи - у словниках (t.contacts.workingHours). */
+/** Контакти. Графік роботи береться з бази (адмінка «Розклад»), назви днів - t.contacts.days. */
 export const contacts = {
   phone: '692 046 024',
   phoneHref: 'tel:+48692046024',

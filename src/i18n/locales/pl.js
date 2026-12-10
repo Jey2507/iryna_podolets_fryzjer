@@ -30,7 +30,8 @@ const pl = {
   },
 
   contacts: {
-    workingHours: 'Wt-Pt 9:00-18:00, Sob 9:00-14:00',
+    /** Короткі назви днів для графіка (від понеділка); сам графік береться з бази (адмінка «Розклад»). */
+    days: ['Pn', 'Wt', 'Śr', 'Czw', 'Pt', 'Sob', 'Nd'],
   },
 
   hero: {
@@ -48,9 +49,9 @@ const pl = {
     eyebrow: 'O mnie',
     title: (name) => `Cześć, jestem ${name}`,
     bio: [
-      'Jestem fryzjerem kolorystą i szkoleniowcem z Rzeszowa. Specjalizuję się w blondach: każdy tworzę indywidualnie, nowoczesnymi technikami rozjaśniania i z dbałością o kondycję włosów.',
-      'Pracuję też z brązami i czekoladą, koloryzacją siwych włosów, korektą koloru i przejściem z ciemnego koloru. Kolor dobieram indywidualnie, bo piękno koloru tkwi w każdym detalu.',
-      'Używam profesjonalnych produktów premium, a pielęgnację dobieram do Twoich włosów. Prowadzę również szkolenia fryzjerskie: lekcje fryzur i strzyżenia.',
+      'Jestem fryzjerem kolorystą z Rzeszowa. Specjalizuję się w koloryzacji blond: każdy tworzę indywidualnie, nowoczesnymi technikami rozjaśniania i z dbałością o kondycję włosów.',
+      'Pracuję też z brązami, koloryzacją siwych włosów, korektą koloru i wyjściem z ciemnego koloru (dekoloryzacją). Kolor dobieram indywidualnie, bo piękno koloru tkwi w każdym detalu.',
+      'Używam profesjonalnych produktów premium, a pielęgnację dobieram do Twoich włosów. Prowadzę również szkolenia indywidualne: fryzury i fale.',
     ],
     badge: ['Blond', 'is a lifestyle'],
     portraitAlt: 'Portret Iryny Podolets',

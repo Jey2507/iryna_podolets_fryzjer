@@ -1,8 +1,10 @@
 import Icon from '../../components/Icon/Icon'
 import Reveal from '../../components/Reveal/Reveal'
 import SectionHeading from '../../components/SectionHeading/SectionHeading'
+import useContent from '../../content/useContent'
 import { contacts, socials } from '../../data/site'
 import useI18n from '../../i18n/useI18n'
+import { formatWorkingHours } from '../../utils/format'
 import BookingForm from './BookingForm'
 import BookingSuccess from './BookingSuccess'
 import useBookingForm from './useBookingForm'
@@ -15,6 +17,10 @@ import './Booking.css'
 export default function Booking({ preset }) {
   const { t } = useI18n()
   const form = useBookingForm(preset)
+  const { schedule, isLoading } = useContent()
+  // Графік тижня з бази (адмінка «Розклад»). Поки йде завантаження, не показуємо
+  // розклад за замовчуванням, щоб рядок не «перескакував» на справжній.
+  const workingHours = isLoading ? '' : formatWorkingHours(schedule.workingHours, t.contacts.days)
 
   return (
     <section className="section section--alt booking" id="booking" aria-labelledby="booking-title">
@@ -42,10 +48,12 @@ export default function Booking({ preset }) {
                 {contacts.address}
               </a>
             </li>
-            <li>
-              <Icon name="clock" />
-              <span>{t.contacts.workingHours}</span>
-            </li>
+            {(isLoading || workingHours) && (
+              <li>
+                <Icon name="clock" />
+                <span>{workingHours}</span>
+              </li>
+            )}
           </Reveal>
 
           <Reveal className="booking__socials">

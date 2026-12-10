@@ -35,6 +35,35 @@ export function formatDurationRange(min, max, t) {
 /** Скільки запис займає в розкладі: верхня межа діапазону (як prepare_booking у базі). */
 export const bookingDuration = (service) => service?.durationMax || service?.durationMin
 
+/** "09:00" -> "9:00" */
+const shortHour = (time) => time.replace(/^0(\d)/, '$1')
+
+/**
+ * Графік тижня одним рядком: сусідні дні з однаковими годинами зливаються в діапазон.
+ * { 1: null, 2: { start: '09:00', end: '18:00' }, …, 6: { start: '09:00', end: '14:00' } }, t.contacts.days
+ *   -> "Wt-Pt 9:00-18:00, Sob 9:00-14:00". Вихідні (null) пропускаються; усі вихідні -> "".
+ * days - короткі назви днів, від понеділка (індекс 0) до неділі (індекс 6).
+ */
+export function formatWorkingHours(workingHours, days) {
+  const groups = []
+  for (let day = 1; day <= 7; day += 1) {
+    const hours = workingHours?.[day]
+    if (!hours) continue
+    const last = groups.at(-1)
+    if (last && last.to === day - 1 && last.start === hours.start && last.end === hours.end) {
+      last.to = day
+    } else {
+      groups.push({ from: day, to: day, start: hours.start, end: hours.end })
+    }
+  }
+  return groups
+    .map(({ from, to, start, end }) => {
+      const range = from === to ? days[from - 1] : `${days[from - 1]}-${days[to - 1]}`
+      return `${range} ${shortHour(start)}-${shortHour(end)}`
+    })
+    .join(', ')
+}
+
 /** "2026-11-14", 'uk' -> "14 листопада 2026 р." */
 export function formatDate(isoDate, lang) {
   if (!isoDate) return ''

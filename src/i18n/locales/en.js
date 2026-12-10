@@ -30,7 +30,8 @@ const en = {
   },
 
   contacts: {
-    workingHours: 'Tue-Fri 9:00-18:00, Sat 9:00-14:00',
+    /** Короткі назви днів для графіка (від понеділка); сам графік береться з бази (адмінка «Розклад»). */
+    days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
   },
 
   hero: {
@@ -48,9 +49,9 @@ const en = {
     eyebrow: 'About me',
     title: (name) => `Hi, I'm ${name}`,
     bio: [
-      'I am a hair colourist and educator based in Rzeszów. I specialise in blonde: each one is created individually, with modern lightening techniques and care for the condition of your hair.',
-      'I also work with brown and chocolate shades, grey coverage, colour correction and going lighter from dark colour. Every colour is chosen individually, because the beauty of colour lies in every detail.',
-      'I use premium professional products and choose the care routine for your hair. I also teach: hairstyling and haircutting lessons.',
+      'I am a hair colourist based in Rzeszów. I specialise in blonde colouring: each one is created individually, with modern lightening techniques and care for the condition of your hair.',
+      'I also work with brown shades, grey coverage, colour correction and going lighter from dark colour (colour removal). Every colour is chosen individually, because the beauty of colour lies in every detail.',
+      'I use premium professional products and choose the care routine for your hair. I also run individual training: hairstyles and waves.',
     ],
     badge: ['Blond', 'is a lifestyle'],
     portraitAlt: 'Portrait of Iryna Podolets',

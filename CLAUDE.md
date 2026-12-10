@@ -159,6 +159,7 @@ vercel.json          запасний варіант (Vercel), той самий
 | Розклад | `schedule_settings` (`working_hours` jsonb, `slot_step_min`, `booking_window_days`) + `day_hours` (від сьогодні) | `data/booking.js` (`defaultSchedule`), без `dayHours` |
 | Зайнятий час | RPC `get_unavailable_intervals(from_date, to_date)` | порожньо |
 | Заявки | `bookings` (insert) | `VITE_BOOKING_ENDPOINT` або localStorage (демо) |
+| Рядок «години роботи» у секції запису | `schedule_settings.working_hours` (`formatWorkingHours`) | `defaultSchedule` |
 | Тексти UI, About, FAQ, «Візит», контакти | словники `i18n/locales/*.js` | те саме |
 | Дані фірми (назва, NIP, адреса) | `data/site.js` -> `business` | те саме |
 | Контакти, адреса салону, посилання на карту, соцмережі | `data/site.js` -> `contacts`, `socials` | те саме |
@@ -330,7 +331,7 @@ admin/
 Вже справжнє (з візитки/флаєрів): ім'я-бренд, адреса (ul. Paderewskiego 47/U1, Rzeszów), телефон,
 Instagram, перелік послуг і навчання, слогани, стиль.
 
-- **Години роботи**: `t.contacts.workingHours` у словниках і `defaultSchedule.workingHours` у `data/booking.js`.
+- **Години роботи**: на сайті (секція Booking) рядок будується з графіка тижня в базі (`formatWorkingHours` у `utils/format.js`, назви днів `t.contacts.days`), редагується в адмінці «Розклад». `defaultSchedule.workingHours` у `data/booking.js` лише фолбек і джерело для JSON-LD (SEO): змінився графік - онови і там.
 - **Facebook**: `socials` у `data/site.js` (email уже справжній: irynapodoletsfryzjer@gmail.com).
 - **Логотип**: `LogoMark` це спрощена копія; потрібен оригінальний векторний файл (у дизайнера/друкарні).
 - **Фото**: справжні з 2026-11-29 (див. правило 4 «Фото» вище). Лишилось: фото для категорії
