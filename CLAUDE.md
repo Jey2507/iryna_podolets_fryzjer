@@ -110,8 +110,8 @@ vercel.json          запасний варіант (Vercel), той самий
 | Header        | -             | фіксований хедер з `<Logo>`, scroll-spy, мобільне меню, перемикач мов     |
 | Hero          | `top`         | перший екран з фото, заголовком і CTA                                     |
 | About         | `about`       | про майстриню, фото, статистика                                           |
-| Services      | `services`    | прайс: картка на категорію (`ServiceCategory`), рядок послуги (`ServiceItem`); «Umów» -> підставляє послугу у форму. Категорії розкладаються у 2 колонки за вагою (`splitIntoColumns`), на мобільному одна колонка в початковому порядку (CSS `order`) |
 | Portfolio     | `portfolio`   | фільтр категорій, сітка, `Lightbox` (клавіатура + свайп)                  |
+| Services      | `services`    | прайс: картка на категорію (`ServiceCategory`), рядок послуги (`ServiceItem`); «Umów» -> підставляє послугу у форму. Категорії розкладаються у 2 колонки за вагою (`splitIntoColumns`), на мобільному одна колонка в початковому порядку (CSS `order`) |
 | Process       | `process`     | «Як проходить візит», 4 кроки (темна секція)                              |
 | Testimonials  | `testimonials`| карусель відгуків, логіка в `useCarousel.js`                              |
 | Booking       | `booking`     | форма запису; логіка в `useBookingForm.js`, розмітка в `BookingForm`      |

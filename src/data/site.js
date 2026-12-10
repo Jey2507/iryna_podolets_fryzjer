@@ -66,4 +66,4 @@ export const PRIVACY_PATH = '/privacy'
 export const privacyUpdated = '2026-11-27'
 
 /** Пункти меню = id секцій. Назви - t.nav.links[id]. */
-export const navSectionIds = ['about', 'services', 'portfolio', 'education', 'faq']
+export const navSectionIds = ['about', 'portfolio', 'services', 'education', 'faq']
