@@ -26,6 +26,7 @@ export const mapService = (row) => ({
   priceFrom: row.price_from,
   priceMax: row.price_max,
   popular: row.popular,
+  consultation: row.consultation_required ?? false,
   durationMin: row.duration_min,
   durationMax: row.duration_max,
   title: row.title,

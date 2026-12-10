@@ -109,6 +109,7 @@ const en = {
     note: 'Can\'t find what you are looking for? Call me or message me on Instagram and we will choose the right service for your hair.',
     popular: 'Speciality',
     from: 'from',
+    consultation: 'A consultation is required before the first visit.',
     book: 'Book',
     bookLabel: (title) => `Book: ${title}`,
     duration: (hours, minutes) =>

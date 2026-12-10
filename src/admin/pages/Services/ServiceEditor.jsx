@@ -26,6 +26,7 @@ const toDraft = (row, categories) => ({
   price_max: row?.price_max == null ? '' : String(row.price_max),
   price_from: row?.price_from ?? false,
   popular: row?.popular ?? false,
+  consultation_required: row?.consultation_required ?? false,
   is_active: row?.is_active ?? true,
   duration_min: String(row?.duration_min ?? 60),
   duration_max: row?.duration_max == null ? '' : String(row.duration_max),
@@ -41,6 +42,7 @@ const fromDraft = (draft) => ({
   price_max: draft.price_max === '' ? null : Number(draft.price_max),
   price_from: draft.price_max === '' && draft.price_from,
   popular: draft.popular,
+  consultation_required: draft.consultation_required,
   is_active: draft.is_active,
   duration_min: Number(draft.duration_min),
   duration_max: draft.duration_max === '' ? null : Number(draft.duration_max),
@@ -253,6 +255,11 @@ export default function ServiceEditor({
               onChange={(v) => setField('popular', v)}
             />
             <Checkbox
+              label="Потрібна консультація"
+              checked={draft.consultation_required}
+              onChange={(v) => setField('consultation_required', v)}
+            />
+            <Checkbox
               label="Показувати на сайті"
               checked={draft.is_active}
               onChange={(v) => setField('is_active', v)}
@@ -269,7 +276,14 @@ export default function ServiceEditor({
             />
           </Field>
 
-          <Field label="Короткий опис" hint="Один-два речення, показується під назвою в прайсі">
+          <Field
+            label="Короткий опис"
+            hint={
+              draft.consultation_required
+                ? 'Один-два речення, показується під назвою в прайсі. Під ним сайт сам додасть «Потрібна консультація на перший візит».'
+                : 'Один-два речення, показується під назвою в прайсі'
+            }
+          >
             <textarea
               className="a-input"
               rows={2}

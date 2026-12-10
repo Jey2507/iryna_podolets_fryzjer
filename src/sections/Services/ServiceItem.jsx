@@ -17,6 +17,9 @@ export default function ServiceItem({ service, onSelect }) {
           {service.popular && <span className="service-item__badge">{t.services.popular}</span>}
         </h4>
         {description && <p className="service-item__description">{description}</p>}
+        {service.consultation && (
+          <p className="service-item__consultation">{t.services.consultation}</p>
+        )}
         <p className="service-item__duration">
           <Icon name="clock" size={14} />
           {formatDurationRange(service.durationMin, service.durationMax, t)}

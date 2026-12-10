@@ -283,6 +283,16 @@ ok('category with services is protected', e?.code === '23001', e?.message)
 e = await err(() => asAnon(`delete from public.services where id='toning'`))
 ok('anon cannot delete services', (await count('public.services')) === 12, e?.message)
 
+// позначка «Потрібна консультація»: за замовчуванням false, адмін вмикає
+ok(
+  'consultation_required defaults to false',
+  (await db.query(`select bool_or(consultation_required) as any from public.services`)).rows[0]?.any === false,
+)
+ok(
+  'admin sets consultation_required',
+  !(await err(() => asAdmin(`update public.services set consultation_required=true where id='toning'`))),
+)
+
 // діапазони «від - до»: запис займає верхню межу тривалості
 e = await err(() => asAdmin(`update public.services set duration_max=60 where id='toning'`))
 ok('duration_max must be greater than duration_min', e?.code === '23514', e?.message)

@@ -109,6 +109,7 @@ const pl = {
     note: 'Nie widzisz usługi, której szukasz? Zadzwoń lub napisz na Instagramie, a dobierzemy zabieg do Twoich włosów.',
     popular: 'Specjalność',
     from: 'od',
+    consultation: 'Na pierwszą wizytę wymagana jest konsultacja.',
     book: 'Umów',
     bookLabel: (title) => `Umów wizytę: ${title}`,
     duration: (hours, minutes) =>

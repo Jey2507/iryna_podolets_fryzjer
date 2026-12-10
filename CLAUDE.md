@@ -152,7 +152,7 @@ vercel.json          запасний варіант (Vercel), той самий
 | Що | Джерело (Supabase підключено) | Фолбек без Supabase |
 |---|---|---|
 | Категорії послуг | `service_categories` | `serviceCategoryIds` + `t.services.categories` |
-| Послуги, ціни, тривалість | `services` (`category`, `price`, `price_max`, `price_from`, `duration_min`, `duration_max`, `popular`) | `data/services.js` + `t.services.items` |
+| Послуги, ціни, тривалість | `services` (`category`, `price`, `price_max`, `price_from`, `duration_min`, `duration_max`, `popular`, `consultation_required` -> рядок `t.services.consultation` під описом) | `data/services.js` + `t.services.items` |
 | Портфоліо | `portfolio_items` + Storage `portfolio` | `data/portfolio.js` + `t.portfolio.items` |
 | Категорії портфоліо | `portfolio_categories` | `portfolioCategoryIds` + `t.portfolio.categories` |
 | Відгуки | `testimonials` | `data/testimonials.js` + `t.testimonials.items` |
