@@ -6,7 +6,7 @@ export type Status = 'new' | 'confirmed' | 'declined' | 'cancelled' | 'done'
 export interface BookingRecord {
   id: string
   name: string
-  phone: string
+  phone: string | null
   email: string | null
   service_id: string | null
   service_title: Partial<Record<Lang, string>> | null

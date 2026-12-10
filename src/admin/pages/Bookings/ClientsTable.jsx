@@ -1,13 +1,19 @@
 import { BOOKING_STATUSES, formatAdminDate } from '../../adminConfig'
 
-/** Ключ клієнта - телефон без пробілів/дужок. */
-const phoneKey = (phone) => phone.replace(/[^\d]/g, '')
+/**
+ * Ключ клієнта - телефон без пробілів/дужок.
+ * Ручний запис без телефону групується за ім'ям (без регістру й зайвих пробілів).
+ */
+const clientKey = (booking) =>
+  booking.phone
+    ? `tel:${booking.phone.replace(/[^\d]/g, '')}`
+    : `name:${booking.name.trim().toLowerCase().replace(/\s+/g, ' ')}`
 
-/** Групує заявки за клієнтом (телефоном). */
+/** Групує заявки за клієнтом (телефоном, а без нього - ім'ям). */
 function groupClients(bookings) {
   const clients = new Map()
   for (const booking of bookings) {
-    const key = phoneKey(booking.phone)
+    const key = clientKey(booking)
     const client = clients.get(key) ?? { key, bookings: [] }
     client.bookings.push(booking)
     clients.set(key, client)
@@ -20,7 +26,7 @@ function groupClients(bookings) {
       return {
         key: client.key,
         name: latest.name,
-        phone: latest.phone,
+        phone: latest.phone ?? null,
         email: byCreated.find((b) => b.email)?.email ?? null,
         total: client.bookings.length,
         visits: client.bookings.filter((b) => ['confirmed', 'done'].includes(b.status)).length,
@@ -53,7 +59,11 @@ export default function ClientsTable({ bookings }) {
               <tr key={client.key}>
                 <td className="clients__name">{client.name}</td>
                 <td>
-                  <a href={`tel:${client.phone.replace(/[^\d+]/g, '')}`}>{client.phone}</a>
+                  {client.phone ? (
+                    <a href={`tel:${client.phone.replace(/[^\d+]/g, '')}`}>{client.phone}</a>
+                  ) : (
+                    <span className="a-muted">без телефону</span>
+                  )}
                   {client.email && (
                     <>
                       <br />

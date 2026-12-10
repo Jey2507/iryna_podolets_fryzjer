@@ -16,7 +16,7 @@ function buildMessage(booking: BookingRecord): string {
     '✂️ <b>Нова заявка на візит</b>',
     '',
     `👤 <b>${escapeHtml(booking.name)}</b>`,
-    `📞 ${escapeHtml(booking.phone)}`,
+    booking.phone ? `📞 ${escapeHtml(booking.phone)}` : null,
     booking.email ? `✉️ ${escapeHtml(booking.email)}` : null,
     '',
     `💇‍♀️ ${escapeHtml(service || 'Без послуги')}`,

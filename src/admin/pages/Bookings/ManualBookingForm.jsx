@@ -40,14 +40,15 @@ export default function ManualBookingForm({ services, onCreate, onCancel }) {
     if (values.name.trim().length < 2) {
       return setStatus({ type: 'error', message: "Вкажіть ім'я клієнтки." })
     }
-    if (values.phone.trim().length < 7) {
-      return setStatus({ type: 'error', message: 'Вкажіть телефон.' })
+    const phone = values.phone.trim()
+    if (phone && phone.length < 7) {
+      return setStatus({ type: 'error', message: 'Телефон закороткий (мінімум 7 символів) або залиште поле порожнім.' })
     }
     setStatus({ type: 'saving' })
     try {
       await onCreate({
         name: values.name.trim(),
-        phone: values.phone.trim(),
+        phone: phone || null,
         email: values.email.trim() || null,
         service_id: values.service_id || null,
         visit_date: values.visit_date,
@@ -74,7 +75,7 @@ export default function ManualBookingForm({ services, onCreate, onCancel }) {
         <Field label="Ім'я">
           <input className="a-input" value={values.name} onChange={(e) => setField('name', e.target.value)} />
         </Field>
-        <Field label="Телефон">
+        <Field label="Телефон" hint="Необов'язково, не вигадуйте номер">
           <input
             type="tel"
             className="a-input"

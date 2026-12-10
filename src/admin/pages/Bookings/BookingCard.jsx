@@ -123,10 +123,12 @@ export default function BookingCard({ booking, isPast, onUpdate, onDelete }) {
         </p>
 
         <div className="booking-card__contacts">
-          <a href={`tel:${booking.phone.replace(/[^\d+]/g, '')}`}>
-            <Icon name="phone" size={16} />
-            {booking.phone}
-          </a>
+          {booking.phone && (
+            <a href={`tel:${booking.phone.replace(/[^\d+]/g, '')}`}>
+              <Icon name="phone" size={16} />
+              {booking.phone}
+            </a>
+          )}
           {booking.email && (
             <a href={`mailto:${booking.email}`}>
               <Icon name="mail" size={16} />

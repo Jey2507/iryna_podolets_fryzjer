@@ -38,7 +38,7 @@ const FILTERS = [
 
 const matchesSearch = (booking, query) => {
   if (!query) return true
-  const haystack = `${booking.name} ${booking.phone} ${booking.email ?? ''}`.toLowerCase()
+  const haystack = `${booking.name} ${booking.phone ?? ''}${booking.email ?? ''}`.toLowerCase()
   return haystack.includes(query.toLowerCase())
 }
 

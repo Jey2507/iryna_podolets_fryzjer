@@ -277,6 +277,25 @@ e = await err(() =>
 )
 ok('admin booking without service needs duration', has(e, 'SERVICE_INVALID'), e?.message)
 
+// телефон: адмін може записати без номера, відвідувач - ні
+e = await err(() =>
+  asAnon(
+    `insert into public.bookings (name, email, service_id, visit_date, start_time) values ('Anna','a@a.pl','toning',$1,'15:00')`,
+    [wed],
+  ),
+)
+ok('anon booking without phone rejected', has(e, 'PHONE_REQUIRED'), e?.message)
+ok(
+  'admin booking without phone',
+  !(await err(() =>
+    asAdmin(
+      `insert into public.bookings (name, visit_date, start_time, duration_min, status) values ('NoPhone',$1,'06:00', 30, 'confirmed')`,
+      [wed],
+    ),
+  )),
+)
+await db.query(`delete from public.bookings where name = 'NoPhone'`)
+
 // категорію з послугами видалити не можна
 e = await err(() => asAdmin(`delete from public.service_categories where id='coloring'`))
 ok('category with services is protected', e?.code === '23001', e?.message)
